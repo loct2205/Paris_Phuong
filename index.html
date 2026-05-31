@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta_title">Paris Phương — Cố vấn Tài chính Cá nhân</title>
+<meta name="description" content="Kế hoạch tài chính được cá nhân hóa — bảo vệ gia đình, tích lũy bền vững." data-i18n-content="meta_desc">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ════════════════════════════════════════════════
+   ÁNH CẤU HÌNH ẢNH — chỉ cần sửa ở đây
+   ════════════════════════════════════════════════ */
+:root {
+  /* 1. ẢNH CHÂN DUNG HERO (tỷ lệ 3:4, tối thiểu 600x800px) */
+  --img-hero: url("images/paris-hero.jpg");
+
+  /* 2. ẢNH AVATAR NHỎ (byline, tỷ lệ 1:1, tối thiểu 100x100px) */
+  --img-avatar: url("images/paris-avatar.jpg");
+
+  /* 3. ẢNH ABOUT / LÀM VIỆC (tỷ lệ 4:3, tối thiểu 800x600px) */
+  --img-about: url("images/paris-working.jpg");
+
+  /* 4. AVATAR KHÁCH HÀNG 1, 2, 3 (tỷ lệ 1:1, tối thiểu 80x80px) */
+  --img-kh1: url("images/khach-1.jpg");
+  --img-kh2: url("images/khach-2.jpg");
+  --img-kh3: url("images/khach-3.jpg");
+
+  /* 5. LOGO ĐỐI TÁC — PNG NỀN TRONG (chiều cao chuẩn 36px) */
+  --img-logo1: url("images/logo-sunlife.png");
+  --img-logo2: url("images/logo-manulife.png");
+  --img-logo3: url("images/logo-prudential.png");
+  --img-logo4: url("images/logo-aia.png");
+
+  /* 6. CHỨNG NHẬN / GIẢI THƯỞNG (MDRT, bằng khen, v.v.) */
+  --img-cert1: url("images/cert-mdrt.png");
+  --img-cert2: url("images/cert-award.png");
+}
+
+/* ── HERO PHOTO ── */
+.hero-photo-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  margin: 32px auto 0;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background-color: var(--teal-bg);
+  background-image: var(--img-hero);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  flex-shrink: 0;
+}
+.hero-right > .hero-photo-wrap {
+  margin: 0 0 4px;
+  max-width: 100%;
+}
+.hero-right #hfContent > .form-overline:first-child {
+  margin-top: 0;
+}
+.hero-photo-wrap::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(14,61,74,0.35) 0%, transparent 55%);
+  border-radius: 20px;
+}
+.hero-photo-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem; font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-bg);
+}
+/* Ẩn placeholder khi có ảnh */
+.has-photo .hero-photo-placeholder { display: none; }
+
+/* ── ABOUT SECTION ── */
+#about { background: var(--white); }
+.about-inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: center;
+}
+.about-photo {
+  width: 100%;
+  aspect-ratio: 4/5;
+  border-radius: 16px;
+  background-color: var(--teal-bg);
+  background-image: var(--img-about);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+}
+.about-photo::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(14,61,74,0.08) 0%, transparent 60%);
+}
+/* Cert badges overlay trên ảnh about */
+.about-certs {
+  position: absolute;
+  bottom: 16px; left: 16px;
+  display: flex; gap: 8px;
+}
+.cert-badge {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--white) center/contain no-repeat;
+  background-size: 70%;
+  border: 2px solid rgba(255,255,255,0.8);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+.cert-badge.c1 { background-image: var(--img-cert1); background-color: var(--white); }
+.cert-badge.c2 { background-image: var(--img-cert2); background-color: var(--white); }
+.cert-badge.no-img { display: none; }
+
+.about-text { }
+.about-text h2 em { font-style: italic; color: var(--teal); }
+.about-text p { font-size: 15px; color: var(--ink2); line-height: 1.85; margin-top: 16px; }
+.about-highlights {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px; margin-top: 32px;
+}
+.about-hl {
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  border-image: var(--g-primary) 1;
+  border-left-width: 3px;
+}
+.about-hl-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 700;
+  background: var(--g-text);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1;
+}
+.about-hl-label { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+.stat-l { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+/* ── PARTNER LOGOS ── */
+#partners { background: var(--paper); padding: 48px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.partners-label { text-align: center; font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px; }
+.partners-grid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.partner-logo {
+  height: 36px;
+  width: auto;
+  opacity: 0.55;
+  filter: grayscale(1);
+  transition: opacity .2s, filter .2s;
+  object-fit: contain;
+}
+.partner-logo:hover { opacity: 1; filter: grayscale(0); }
+/* Fallback text nếu chưa có logo */
+.partner-name {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+  opacity: 0.6;
+}
+
+/* ── AVATAR KHÁCH HÀNG ── */
+.testi-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--teal-bg); border: 1.5px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem; font-weight: 700; color: var(--teal);
+  overflow: hidden; flex-shrink: 0;
+  background-size: cover; background-position: center;
+}
+.testi-av.kh1 { background-image: var(--img-kh1); }
+.testi-av.kh2 { background-image: var(--img-kh2); }
+.testi-av.kh3 { background-image: var(--img-kh3); }
+.testi-av.has-photo { color: transparent; }
+.testi-av img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── BYLINE AVATAR ── */
+.byline-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background-color: var(--teal-bg);
+  background-image: var(--img-avatar);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border: 2px solid var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--teal);
+  overflow: hidden; flex-shrink: 0;
+}
+.byline-avatar-text { display: none; }
+.byline-avatar.no-avatar { background-image: none; }
+.byline-avatar.no-avatar .byline-avatar-text { display: block; }
+.byline-avatar img {
+  width: 100%; height: 100%; object-fit: cover;
+  display: block; border-radius: 50%;
+}
+.byline-avatar.no-avatar img { display: none; }
+
+@media (max-width: 960px) {
+  .about-inner { grid-template-columns: 1fr; gap: 40px; }
+  .about-photo { aspect-ratio: 16/9; }
+  .hero-photo-wrap { aspect-ratio: 16/9; }
+}
+@media (max-width: 600px) {
+  .about-highlights { grid-template-columns: 1fr 1fr; }
+  .partners-grid { gap: 24px; }
+  .partner-logo { height: 28px; }
+}
+
+
+:root {
+  --paper:   #f7f4ef;
+  --white:   #ffffff;
+  --ink:     #141210;
+  --ink2:    #3a3530;
+  --muted:   #7a726a;
+  --rule:    #ddd8d0;
+  --teal:    #0e5c6b;
+  --teal2:   #1a8a7a;
+  --teal-bg: #eaf5f3;
+  --amber:   #c8923a;
+  --red:     #b84040;
+  --green:   #2d6a4f;
+  --r:       8px;
+  --g-primary:   linear-gradient(135deg, #0e5c6b 0%, #1a8a7a 55%, #2ab5a0 100%);
+  --g-warm:      linear-gradient(135deg, #b8762a 0%, #e9c46a 100%);
+  --g-dark:      linear-gradient(150deg, #141210 0%, #0e3d4a 60%, #0e5c6b 100%);
+  --g-text:      linear-gradient(135deg, #0b4a57 0%, #1a8a7a 60%, #2ab5a0 100%);
+  --g-warm-text: linear-gradient(135deg, #b8762a 0%, #e9c46a 100%);
+}
+.g-text {
+  background: var(--g-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.g-warm-text {
+  background: var(--g-warm-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+#hero, #about, #benefits, #iul-calc, #testimonials, #faq, #cta-form { scroll-margin-top: 72px; }
+
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── TYPE ── */
+.serif { font-family: 'Playfair Display', serif; }
+h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.12; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; line-height: 1.25; }
+.eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
+.drop-cap::first-letter { font-family: 'Playfair Display', serif; font-size: 3.8em; line-height: 0.75; float: left; margin: 0.08em 0.1em 0 0; color: var(--teal); }
+
+/* ── LAYOUT ── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+.section { padding: 96px 0; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(247,244,239,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  height: 60px;
+  display: flex; align-items: center;
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+.nav-brand { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+.nav-brand em { font-style: italic; color: var(--teal); }
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-links { display: flex; align-items: center; gap: 24px; }
+.nav-link { font-size: 13px; color: var(--muted); text-decoration: none; transition: color .18s; white-space: nowrap; }
+.nav-link:hover, .nav-link.is-active { color: var(--teal); }
+.nav-toggle {
+  display: none; align-items: center; justify-content: center;
+  width: 36px; height: 36px; padding: 0;
+  border: 1px solid var(--rule); border-radius: 8px;
+  background: transparent; cursor: pointer; color: var(--ink);
+}
+.nav-toggle svg { display: block; }
+.nav-cta { font-size: 13px; font-weight: 500; padding: 8px 20px; border-radius: 100px; background: var(--ink); color: var(--white); text-decoration: none; transition: background .18s; }
+.nav-cta:hover { background: var(--teal); }
+
+/* ── HERO ── */
+#hero {
+  padding-top: 60px;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 0;
+}
+.hero-left {
+  padding: 80px 64px 80px 0;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid var(--rule);
+  min-width: 0;
+}
+.hero-left h1 {
+  text-wrap: balance;
+}
+.hero-issue {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 40px;
+}
+.issue-line { height: 2px; width: 48px; background: var(--g-primary); border-radius: 2px; }
+.hero-kicker { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--teal); }
+h1 em { font-style: italic; background: var(--g-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-deck {
+  font-size: 1.05rem; color: var(--ink2); max-width: 500px;
+  margin: 24px 0 0; line-height: 1.75;
+}
+.hero-byline {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 48px; padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+.byline-name { font-size: 14px; font-weight: 500; color: var(--ink); }
+.byline-title { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.hero-stats {
+  display: flex; gap: 0; margin-top: 40px;
+}
+.hero-stat { padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--rule); }
+.hero-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+.stat-n { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1; background: var(--g-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.stat-l { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.35; }
+
+/* Hero right — form panel */
+.hero-right {
+  padding: 64px 40px;
+  background: var(--white);
+  display: flex; flex-direction: column; justify-content: center;
+}
+.form-overline {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.form-overline::before { content: ''; display: block; width: 24px; height: 1px; background: var(--rule); }
+.form-headline { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+.form-sub { font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+
+/* ── FORM ── */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink2); margin-bottom: 5px; }
+.field label .req { color: var(--amber); }
+.field input, .field select {
+  width: 100%; max-width: 100%; min-width: 0;
+  box-sizing: border-box;
+  height: 44px; padding: 0 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px; color: var(--ink);
+  background: var(--paper);
+  transition: border-color .15s, background .15s;
+  appearance: none; -webkit-appearance: none;
+}
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' viewBox='0 0 24 24'%3E%3Cpath stroke='%237a726a' stroke-width='2' stroke-linecap='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  background-color: var(--paper); padding-right: 34px;
+}
+.field input:focus, .field select:focus {
+  outline: none; border-color: var(--teal);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(14,92,107,0.1);
+}
+.field input::placeholder { color: #bbb5ae; }
+.field input.err, .field select.err { border-color: var(--red); }
+.field-msg { font-size: 11px; color: var(--red); margin-top: 3px; display: none; }
+.field-msg.on { display: block; }
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.row2 .field { min-width: 0; }
+.cta-card .row2,
+.hero-right .row2 {
+  grid-template-columns: 1fr;
+}
+
+.btn-submit {
+  width: 100%; height: 50px; margin-top: 0;
+  background: var(--g-primary); color: var(--white);
+  border: none; border-radius: var(--r);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 14px; font-weight: 500;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition: opacity .18s, transform .1s;
+  letter-spacing: 0.01em;
+}
+.btn-submit:hover { opacity: .88; }
+.btn-submit:active { transform: scale(0.985); }
+.btn-submit:disabled { opacity: .45; cursor: not-allowed; }
+.btn-arr { transition: transform .2s; }
+.btn-submit:hover .btn-arr { transform: translateX(4px); }
+.spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .65s linear infinite; display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.privacy { display: flex; align-items: flex-start; gap: 6px; margin-top: 12px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+.privacy svg { flex-shrink: 0; margin-top: 1px; }
+.form-consent {
+  font-size: 11px; color: var(--muted);
+  line-height: 1.55; margin: 8px 0 10px;
+}
+.form-consent a {
+  color: var(--teal); text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.form-consent a:hover { opacity: 0.75; }
+.form-consent--dark { color: rgba(255,255,255,0.4); margin: 0 0 10px; }
+.form-consent--dark a { color: rgba(255,255,255,0.6); }
+.success-screen { display: none; text-align: center; padding: 40px 10px; }
+.success-screen.on { display: block; }
+.success-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--teal-bg); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+.success-screen h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 6px; }
+.success-screen p { font-size: 13px; color: var(--muted); }
+
+/* ── TICKER / PARTNER ── */
+#ticker {
+  background: var(--g-dark);
+  padding: 16px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-flex; gap: 48px;
+  animation: ticker 20s linear infinite;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-item { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); display: inline-flex; align-items: center; gap: 12px; }
+.ticker-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--teal2); flex-shrink: 0; }
+
+/* ── PULL QUOTE / INTRO ── */
+#intro { background: var(--white); padding: 80px 0; border-bottom: 1px solid var(--rule); }
+.intro-inner { display: grid; grid-template-columns: 1fr 2px 1fr; gap: 64px; align-items: start; }
+.intro-divider { background: var(--rule); align-self: stretch; }
+.intro-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-style: italic; line-height: 1.4;
+  color: var(--ink);
+}
+.intro-quote cite { display: block; font-style: normal; font-family: 'Instrument Sans', sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 16px; }
+.intro-text { font-size: 15px; color: var(--ink2); line-height: 1.8; }
+.intro-text p + p { margin-top: 16px; }
+
+/* ── PAIN ── */
+#pain { background: var(--paper); }
+.pain-header { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-bottom: 64px; align-items: end; }
+.pain-header > div:first-child { min-width: 0; }
+.pain-header h2 { text-wrap: balance; }
+.pain-header-right { font-size: 15px; color: var(--muted); line-height: 1.8; }
+.pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.pain-card { background: var(--white); padding: 32px 28px; }
+.pain-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--rule); line-height: 1; margin-bottom: 20px; }
+.pain-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: var(--ink); }
+.pain-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+/* ── SOLUTION ── */
+#solution { background: var(--g-dark); color: var(--white); }
+.sol-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.sol-left h2 { color: var(--white); text-wrap: balance; }
+.sol-left h2 em { font-style: italic; color: var(--teal2); }
+.sol-left p { color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.8; margin-top: 20px; }
+.compare { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.compare-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.compare th { padding: 10px 16px; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.compare th:first-child { color: rgba(255,255,255,0.3); }
+.compare th.bh { color: var(--teal2); }
+.compare th.bk { color: rgba(255,255,255,0.4); }
+.compare td { padding: 12px 16px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.06); vertical-align: top; }
+.compare td:first-child { color: rgba(255,255,255,0.4); font-size: 12px; }
+.compare td.bk { color: rgba(255,255,255,0.45); }
+.compare td.bh { color: rgba(255,255,255,0.9); }
+.chk { color: var(--teal2); font-weight: 600; }
+.crs { color: rgba(255,255,255,0.25); }
+
+/* ── BENEFITS ── */
+#benefits { background: var(--paper); }
+.ben-header { max-width: 600px; margin-bottom: 64px; }
+.ben-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.ben-card { padding: 0; }
+.ben-num { font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 700; color: var(--rule); line-height: 1; }
+.ben-rule { width: 32px; height: 2px; background: var(--g-primary); margin: 12px 0 16px; border-radius: 2px; }
+.ben-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+.ben-body { font-size: 13px; color: var(--muted); line-height: 1.75; }
+
+/* ── IUL CALCULATOR ── */
+#iul-calc { background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.iul-inner {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 64px;
+  align-items: start;
+}
+.iul-intro p { font-size: 15px; color: var(--ink2); line-height: 1.8; margin-top: 16px; max-width: 420px; }
+.iul-intro h2 { text-wrap: balance; }
+.iul-panel {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.iul-fields {
+  padding: 28px 32px;
+  background: var(--white);
+  border-bottom: 1px solid var(--rule);
+}
+.iul-fields .field { margin-bottom: 0; }
+.iul-fields .field + .field { margin-top: 16px; }
+.iul-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+}
+.iul-result-item {
+  padding: 24px 20px;
+  background: var(--white);
+}
+.iul-result-item h3 {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.iul-value {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  background: var(--g-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.iul-note {
+  padding: 14px 32px;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.55;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+
+/* ── TESTIMONIALS ── */
+#testimonials { background: var(--paper); }
+.testi-header { max-width: 560px; margin-bottom: 48px; }
+.testi-header h2 { text-wrap: balance; }
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.testi-card {
+  padding: 28px 26px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 20px rgba(14, 61, 74, 0.05);
+  transition: box-shadow .22s, transform .22s;
+}
+.testi-card:hover {
+  box-shadow: 0 10px 36px rgba(14, 61, 74, 0.09);
+  transform: translateY(-3px);
+}
+.testi-stars { color: var(--amber); font-size: 12px; margin-bottom: 18px; letter-spacing: 3px; }
+.testi-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.98rem; font-style: italic;
+  line-height: 1.75; color: var(--ink2);
+  margin-bottom: 24px; flex: 1;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+.testi-name { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+.testi-job { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.testi-result {
+  margin-top: 16px; padding: 10px 12px;
+  background: var(--teal-bg); border-radius: 8px;
+  font-size: 11px; color: var(--teal); font-weight: 500; line-height: 1.45;
+}
+
+/* ── CASE STUDY ── */
+.case-wrap { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
+.case-side { padding: 36px; }
+.case-side.after { background: var(--ink); }
+.case-label { font-size: 10px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+.case-side.after .case-label { color: var(--teal2); }
+.case-points { display: flex; flex-direction: column; gap: 10px; }
+.case-pt { display: flex; gap: 10px; }
+.case-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--rule); margin-top: 7px; flex-shrink: 0; }
+.case-dot.teal { background: var(--teal2); }
+.case-pt-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+.case-side.after .case-pt-text { color: rgba(255,255,255,0.7); }
+.case-footer { font-size: 11px; color: var(--muted); margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
+.case-side.after .case-footer { color: rgba(255,255,255,0.25); border-color: rgba(255,255,255,0.1); }
+
+/* ── CTA FORM ── */
+#cta-form { background: var(--paper); }
+.cta-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.cta-left { padding-top: 8px; }
+.cta-left h2 em { font-style: italic; color: var(--teal); }
+.cta-left p { font-size: 15px; color: var(--muted); margin-top: 16px; line-height: 1.8; }
+.cta-features { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+.cta-feature { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--ink2); }
+.cta-feature-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.cta-card { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 36px; position: relative; overflow: hidden; }
+.cta-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--g-primary); }
+
+/* ── FAQ ── */
+#faq { background: var(--white); }
+.faq-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; }
+.faq-left h2 { font-size: 2rem; }
+.faq-left p { font-size: 14px; color: var(--muted); margin-top: 16px; line-height: 1.8; }
+.faq-list { }
+.faq-item { border-bottom: 1px solid var(--rule); }
+.faq-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background: none; border: none; cursor: pointer; font-family: 'Instrument Sans', sans-serif; font-size: 14px; font-weight: 500; color: var(--ink); text-align: left; gap: 16px; }
+.faq-icon { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); flex-shrink: 0; transition: all .2s; }
+.faq-item.open .faq-icon { background: var(--teal); border-color: var(--teal); color: var(--white); transform: rotate(45deg); }
+.faq-body { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+.faq-body-inner { font-size: 14px; color: var(--muted); line-height: 1.8; padding-bottom: 20px; }
+.faq-item.open .faq-body { max-height: 300px; }
+
+/* ── FOOTER CTA ── */
+#footer-cta { background: var(--g-dark); padding: 100px 0; }
+.footer-cta-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.footer-cta-inner h2 { color: var(--white); }
+.footer-cta-inner h2 em { color: var(--teal2); font-style: italic; }
+.footer-cta-inner p { color: rgba(255,255,255,0.5); font-size: 15px; margin-top: 16px; line-height: 1.8; }
+.footer-form { display: flex; flex-direction: column; gap: 12px; }
+.footer-form input { height: 50px; padding: 0 18px; border-radius: var(--r); border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.07); color: var(--white); font-family: 'Instrument Sans', sans-serif; font-size: 14px; }
+.footer-form input::placeholder { color: rgba(255,255,255,0.3); }
+.footer-form input:focus { outline: none; border-color: var(--teal2); }
+.btn-teal { height: 50px; background: var(--g-primary); color: var(--white); border: none; border-radius: var(--r); font-family: 'Instrument Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity .18s; }
+.btn-teal:hover { opacity: .85; }
+.nav-cta { font-size: 13px; font-weight: 500; padding: 8px 20px; border-radius: 100px; background: var(--g-primary); color: var(--white); text-decoration: none; transition: opacity .18s; }
+.nav-cta:hover { opacity: .85; }
+.footer-note { font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 4px; }
+
+footer { background: #0a0908; padding: 24px 32px 28px; text-align: center; font-size: 11px; color: rgba(255,255,255,0.2); }
+.footer-copy { margin: 0 0 10px; line-height: 1.6; }
+.footer-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 12px; }
+.footer-links a { color: rgba(255,255,255,0.45); text-decoration: none; transition: color .18s; }
+.footer-links a:hover { color: rgba(255,255,255,0.75); }
+.footer-links span { color: rgba(255,255,255,0.15); }
+
+/* ── FADE IN ── */
+.fade { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s ease; }
+.fade.in { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1080px) {
+  #hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { border-right: none; border-bottom: 1px solid var(--rule); padding: 80px 0 48px; }
+  .hero-right { padding: 32px 20px 48px; justify-content: flex-start; }
+  .hero-left h1 { font-size: clamp(2.5rem, 8vw, 4rem); }
+}
+@media (min-width: 1081px) and (max-width: 1280px) {
+  .hero-left h1 { font-size: clamp(2.35rem, 3.8vw, 3.5rem); }
+}
+@media (max-width: 960px) {
+  .intro-inner { grid-template-columns: 1fr; gap: 40px; }
+  .intro-divider { display: none; }
+  .pain-header { grid-template-columns: 1fr; gap: 20px; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .sol-grid { grid-template-columns: 1fr; }
+  .compare-wrap { margin: 0 -4px; }
+  .ben-grid { grid-template-columns: 1fr 1fr; }
+  .iul-inner { grid-template-columns: 1fr; gap: 40px; }
+  .iul-results { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; gap: 20px; }
+  .testi-card:hover { transform: none; }
+  .case-wrap { grid-template-columns: 1fr; }
+  .cta-inner { grid-template-columns: 1fr; }
+  .row2 { grid-template-columns: 1fr; }
+  .faq-inner { grid-template-columns: 1fr; gap: 40px; }
+  .footer-cta-inner { grid-template-columns: 1fr; gap: 48px; }
+}
+@media (max-width: 820px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    display: none; position: absolute; top: 60px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: rgba(247,244,239,0.98); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rule); padding: 8px 0 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .nav-links.open { display: flex; }
+  .nav-link { display: block; padding: 12px 20px; font-size: 14px; }
+  nav .nav-inner { position: relative; }
+}
+@media (max-width: 600px) {
+  h1 { font-size: 2.4rem; }
+  .hero-left h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.7rem; }
+  .section { padding: 64px 0; }
+  .container { padding: 0 20px; }
+  .nav-inner { padding: 0 20px; }
+  .hero-right { padding: 48px 20px; }
+  .ben-grid { grid-template-columns: 1fr; }
+  .iul-fields { padding: 24px 20px; }
+  .iul-note { padding: 12px 20px; }
+  .iul-result-item { padding: 20px 18px; }
+  .row2 { grid-template-columns: 1fr; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 16px; }
+  .hero-stat { border-right: none; margin-right: 0; padding-right: 0; min-width: 0; }
+  .about-highlights { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .about-hl { padding: 14px 12px; }
+  .about-hl-label { font-size: 11px; }
+  body { padding-bottom: 72px; }
+  .compare th, .compare td { padding: 10px 8px; font-size: 11px; }
+  .compare th { letter-spacing: 0.04em; }
+}
+
+/* ── LANGUAGE PICKER & TOGGLE ── */
+body.lang-pending:has(#langModal.open) { overflow: hidden; }
+
+#langModal {
+  position: fixed; inset: 0; z-index: 10000;
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+  background: rgba(10, 9, 8, 0.55);
+  backdrop-filter: blur(8px);
+}
+#langModal.open { display: flex; }
+.lang-modal-box {
+  width: 100%; max-width: 420px;
+  background: var(--white);
+  border-radius: 16px;
+  padding: 40px 36px 36px;
+  text-align: center;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+  border: 1px solid var(--rule);
+  animation: langIn .35s ease;
+}
+@keyframes langIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.lang-modal-box::before {
+  content: '';
+  display: block; width: 48px; height: 3px;
+  background: var(--g-primary); border-radius: 2px;
+  margin: 0 auto 28px;
+}
+.lang-modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--ink); line-height: 1.3;
+  margin-bottom: 8px;
+}
+.lang-modal-sub {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.6; margin-bottom: 28px;
+}
+.lang-modal-btns {
+  display: flex; flex-direction: column; gap: 12px;
+}
+.lang-modal-btns button {
+  height: 52px; border-radius: var(--r);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px; font-weight: 500;
+  cursor: pointer; transition: all .18s;
+  border: 1px solid var(--rule);
+  background: var(--paper); color: var(--ink);
+}
+.lang-modal-btns button:hover {
+  border-color: var(--teal);
+  background: var(--teal-bg);
+  color: var(--teal);
+}
+.lang-modal-btns button.primary {
+  background: var(--g-primary);
+  border-color: transparent;
+  color: var(--white);
+}
+.lang-modal-btns button.primary:hover {
+  opacity: 0.92;
+  background: var(--g-primary);
+  color: var(--white);
+}
+
+#langToggle {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  z-index: 9999;
+  display: flex; align-items: center; gap: 6px;
+  height: 44px; padding: 0 16px;
+  border-radius: 100px;
+  border: 1.5px solid var(--teal);
+  background: var(--white);
+  color: var(--teal);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(14, 92, 107, 0.18);
+  transition: all .18s;
+}
+#langToggle:hover {
+  background: var(--teal);
+  color: var(--white);
+  box-shadow: 0 6px 28px rgba(14, 92, 107, 0.28);
+}
+#langToggle svg { flex-shrink: 0; }
+@media (max-width: 640px) {
+  #langToggle { bottom: 16px; right: 16px; height: 40px; padding: 0 14px; font-size: 12px; }
+  .lang-modal-box { padding: 32px 24px 28px; }
+}
+</style>
+<script>
+(function(){
+  var l = localStorage.getItem('pp_lang');
+  if (l === 'en' || l === 'vi') document.documentElement.lang = l;
+})();
+</script>
+</head>
+<body>
+
+<!-- LANGUAGE PICKER MODAL -->
+<div id="langModal" role="dialog" aria-modal="true" aria-labelledby="langModalTitle">
+  <div class="lang-modal-box">
+    <h2 class="lang-modal-title" id="langModalTitle">Chọn ngôn ngữ<br><span style="font-weight:400;font-size:1.1rem;color:var(--muted)">Choose your language</span></h2>
+    <p class="lang-modal-sub">Vui lòng chọn ngôn ngữ hiển thị · Please select your preferred language</p>
+    <div class="lang-modal-btns">
+      <button type="button" class="primary" data-set-lang="vi">🇻🇳 Tiếng Việt</button>
+      <button type="button" data-set-lang="en">🇬🇧 English</button>
+    </div>
+  </div>
+</div>
+
+<!-- LANGUAGE TOGGLE -->
+<button type="button" id="langToggle" aria-label="Switch language" title="Switch language">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+  <span id="langToggleLabel">EN</span>
+</button>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-brand">Paris <em>Phương</em></a>
+    <div class="nav-right">
+      <div class="nav-links" id="navLinks">
+        <a href="#about" class="nav-link" data-i18n="nav_about">Về tôi</a>
+        <a href="#benefits" class="nav-link" data-i18n="nav_benefits">Lợi ích</a>
+        <a href="#iul-calc" class="nav-link" data-i18n="nav_iul">Tính IUL</a>
+        <a href="#testimonials" class="nav-link" data-i18n="nav_testimonials">Khách hàng</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+      </div>
+      <a href="#cta-form" class="nav-cta" data-i18n="nav_cta">Tư vấn miễn phí</a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="container" style="display:contents">
+
+  <div class="hero-left container fade">
+    <div class="hero-issue">
+      <span class="issue-line"></span>
+      <span class="hero-kicker" data-i18n="hero_kicker">Cố vấn tài chính cá nhân</span>
+    </div>
+    <h1 data-i18n-html="hero_h1">Tiền bạn kiếm<br>xứng đáng được<br><em>làm việc</em> cho bạn</h1>
+    <p class="hero-deck" data-i18n="hero_deck">Không bán bảo hiểm — xây kế hoạch tài chính thực sự. Bảo vệ những gì quan trọng, tích lũy những gì bạn muốn, từ người bạn tin.</p>
+
+    <div class="hero-byline">
+      <div class="byline-avatar">
+        <img src="images/paris-avatar.jpg" alt="Paris Phương" width="48" height="48" loading="eager" onerror="this.style.display='none'; this.parentElement.classList.add('no-avatar')">
+        <span class="byline-avatar-text">PP</span>
+      </div>
+      <div>
+        <div class="byline-name">Paris Phương</div>
+        <div class="byline-title" data-i18n="byline_title">7 năm · MDRT · Sun Life · Manulife · Prudential · AIA</div>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-n">200+</div>
+        <div class="stat-l" data-i18n-html="stat1">Khách hàng<br>đang được bảo vệ</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n" data-i18n="stat_val2">15 tỷ</div>
+        <div class="stat-l" data-i18n-html="stat2">Quyền lợi<br>đã được chi trả</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-n">4</div>
+        <div class="stat-l" data-i18n-html="stat3">Hãng bảo hiểm<br>hàng đầu</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right fade" style="transition-delay:.12s">
+    <!-- ẢNH HERO — hiện trên mobile, ẩn desktop (desktop dùng CSS background) -->
+    <div class="hero-photo-wrap" id="heroPhoto">
+      <div class="hero-photo-placeholder">PP</div>
+    </div>
+      <div id="hfContent">
+        <div class="form-overline" data-i18n="form_h_overline">Tư vấn miễn phí</div>
+        <p class="form-headline" data-i18n-html="form_h_headline">Nhận kế hoạch<br>dành riêng cho bạn</p>
+        <p class="form-sub" data-i18n="form_h_sub">Paris Phương liên hệ trong 30 phút.</p>
+        <form id="hForm" novalidate>
+          <div class="field">
+            <label data-i18n="label_name">Họ và tên <span class="req">*</span></label>
+            <input type="text" name="ho_ten" placeholder="Nguyễn Văn A" autocomplete="name" data-i18n-placeholder="ph_name">
+            <div class="field-msg" id="he1" data-i18n="err_name">Vui lòng nhập họ tên</div>
+          </div>
+          <div class="field">
+            <label data-i18n="label_phone">Số điện thoại <span class="req">*</span></label>
+            <input type="tel" name="sdt" placeholder="090 xxx xxxx" inputmode="numeric">
+            <div class="field-msg" id="he2" data-i18n="err_phone">Số điện thoại chưa đúng</div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label data-i18n="label_income">Thu nhập / tháng <span class="req">*</span></label>
+              <select name="thu_nhap">
+                <option value="" disabled selected data-i18n="sel_income_def">Chọn mức</option>
+                <option data-i18n="income1">Dưới 15 triệu</option>
+                <option data-i18n="income2">15–30 triệu</option>
+                <option data-i18n="income3">30–50 triệu</option>
+                <option data-i18n="income4">Trên 50 triệu</option>
+              </select>
+              <div class="field-msg" id="he3" data-i18n="err_income">Vui lòng chọn</div>
+            </div>
+            <div class="field">
+              <label data-i18n="label_need">Nhu cầu chính</label>
+              <select name="nhu_cau">
+                <option value="" disabled selected data-i18n="sel_need_def">Chọn</option>
+                <option data-i18n="need1">Bảo vệ gia đình</option>
+                <option data-i18n="need2">Tích lũy dài hạn</option>
+                <option data-i18n="need3">Hưu trí</option>
+                <option data-i18n="need4">Giáo dục con</option>
+                <option data-i18n="need5">Tài chính DN</option>
+              </select>
+            </div>
+          </div>
+          <p class="form-consent" data-i18n-html="form_consent">Bằng việc gửi form, bạn đồng ý với <a href="terms.html" target="_blank">Điều khoản dịch vụ</a> và <a href="privacy.html" target="_blank">Chính sách bảo mật</a>.</p>
+          <button type="submit" class="btn-submit" id="hBtn">
+            <span id="hTxt" data-i18n="btn_h_submit">Nhận tư vấn miễn phí</span>
+            <span class="btn-arr" id="hArr">→</span>
+            <div class="spinner" id="hSpin"></div>
+          </button>
+          <div class="privacy">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-i18n="privacy_h">Bảo mật tuyệt đối. Không chia sẻ bên thứ ba. Không ép mua.</span>
+          </div>
+        </form>
+      </div>
+      <div class="success-screen" id="hSuccess">
+        <div class="success-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0e5c6b" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 data-i18n="success_h_title">Đã nhận!</h3>
+        <p data-i18n-html="success_h_text">Paris Phương sẽ liên hệ bạn<br>trong vòng <strong>30 phút</strong>.</p>
+      </div>
+  </div>
+
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="ticker-dot"></span>Sun Life Việt Nam</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Manulife</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Prudential</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>AIA</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>MDRT Member</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span data-i18n="ticker_exp">7 năm kinh nghiệm</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span data-i18n="ticker_clients">200+ khách hàng</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Sun Life Việt Nam</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Manulife</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Prudential</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>AIA</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>MDRT Member</span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span data-i18n="ticker_exp">7 năm kinh nghiệm</span></span>
+    <span class="ticker-item"><span class="ticker-dot"></span><span data-i18n="ticker_clients">200+ khách hàng</span></span>
+  </div>
+</div>
+
+<!-- ══ PARTNER LOGOS ══ -->
+<section id="partners">
+  <div class="container">
+    <p class="partners-label" data-i18n="partners_label">Hợp tác cùng các hãng bảo hiểm hàng đầu</p>
+    <div class="partners-grid">
+      <!-- Thay src bằng đường dẫn ảnh thật — ảnh PNG nền trong, cao 36px -->
+      <img src="images/logo-sunlife.png"    alt="Sun Life"    class="partner-logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'partner-name',textContent:'Sun Life'}))">
+      <img src="images/logo-manulife.png"   alt="Manulife"   class="partner-logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'partner-name',textContent:'Manulife'}))">
+      <img src="images/logo-prudential.png" alt="Prudential" class="partner-logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'partner-name',textContent:'Prudential'}))">
+      <img src="images/logo-aia.png"        alt="AIA"        class="partner-logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'partner-name',textContent:'AIA'}))">
+    </div>
+  </div>
+</section>
+
+<!-- INTRO PULL QUOTE -->
+<section id="intro">
+  <div class="container">
+    <div class="intro-inner fade">
+      <div>
+        <p class="intro-quote" data-i18n-html="intro_quote">
+          "Người ta hay nói tích lũy tiền — nhưng thực ra, điều cần tích lũy là <em>sự an tâm</em>."
+          <cite>— Paris Phương</cite>
+        </p>
+      </div>
+      <div class="intro-divider"></div>
+      <div class="intro-text">
+        <p class="drop-cap" data-i18n="intro_p1">Bảo hiểm tài chính không phải là mua một tờ giấy rồi quên đi. Đó là quyết định bạn đưa ra hôm nay để đảm bảo rằng — dù điều gì xảy ra — người bạn thương yêu vẫn được lo đầy đủ.</p>
+        <p data-i18n="intro_p2">Với 7 năm đồng hành cùng hơn 200 gia đình và doanh nghiệp, Paris Phương không tư vấn theo script — mà ngồi xuống, lắng nghe, và thiết kế một kế hoạch thực sự khớp với cuộc sống của bạn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-inner fade">
+      <div>
+        <!-- ẢNH LÀM VIỆC — CSS background từ --img-about -->
+        <div class="about-photo">
+          <div class="about-certs">
+            <!-- Huy hiệu chứng nhận overlay trên ảnh -->
+            <div class="cert-badge c1" title="MDRT Member"></div>
+            <div class="cert-badge c2" title="Giải thưởng xuất sắc"></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="eyebrow" data-i18n="about_eyebrow">Về Paris Phương</p>
+        <h2 style="margin-top:12px" data-i18n-html="about_h2">Người bạn tin<br>là người <em>đồng hành</em><br>suốt hành trình</h2>
+        <p data-i18n="about_p1">Sau 7 năm làm việc với hơn 200 gia đình và doanh nghiệp, Paris Phương hiểu rằng mỗi người có một câu chuyện tài chính khác nhau — và không có gói nào phù hợp với tất cả.</p>
+        <p data-i18n="about_p2">Khác với tư vấn viên thông thường, Paris Phương hợp tác với cả 4 hãng bảo hiểm hàng đầu — để luôn tìm được gói tốt nhất cho từng khách hàng, thay vì bán gói duy nhất mình có.</p>
+        <div class="about-highlights">
+          <div class="about-hl">
+            <div class="about-hl-num">200+</div>
+            <div class="about-hl-label" data-i18n-html="about_hl1">Khách hàng<br>đang được bảo vệ</div>
+          </div>
+          <div class="about-hl">
+            <div class="about-hl-num" data-i18n="about_num2">7 năm</div>
+            <div class="about-hl-label" data-i18n-html="about_hl2">Kinh nghiệm<br>trong ngành</div>
+          </div>
+          <div class="about-hl">
+            <div class="about-hl-num" data-i18n="about_num3">15 tỷ+</div>
+            <div class="about-hl-label" data-i18n-html="about_hl3">Tổng quyền lợi<br>đã chi trả</div>
+          </div>
+          <div class="about-hl">
+            <div class="about-hl-num">MDRT</div>
+            <div class="about-hl-label" data-i18n-html="about_hl4">3 năm<br>liên tiếp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="pain" class="section">
+  <div class="container">
+    <div class="pain-header fade">
+      <div>
+        <p class="eyebrow" data-i18n="pain_eyebrow">Những điều chưa ai nói thẳng</p>
+        <h2 style="margin-top:12px" data-i18n-html="pain_h2">Tại sao tiền bạn kiếm<br>vẫn không đủ an toàn?</h2>
+      </div>
+      <div class="pain-header-right" data-i18n="pain_right">
+        Hầu hết mọi người đều làm đúng — chăm chỉ, tiết kiệm, gửi ngân hàng. Nhưng vẫn có những rủi ro mà không kênh nào bảo vệ được. Đây là ba điều mà rất nhiều khách hàng chỉ nhận ra khi đã quá muộn.
+      </div>
+    </div>
+    <div class="pain-grid fade">
+      <div class="pain-card">
+        <div class="pain-num">01</div>
+        <div class="pain-title" data-i18n="pain1_t">Một biến cố có thể xóa sạch nhiều năm tích lũy</div>
+        <p class="pain-body" data-i18n="pain1_b">Chi phí điều trị ung thư giai đoạn 3 tại bệnh viện tư có thể lên đến 800 triệu – 1.2 tỷ đồng. Không có quỹ bảo vệ, số tiền đó sẽ lấy từ đâu?</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">02</div>
+        <div class="pain-title" data-i18n="pain2_t">Trụ cột mất — cả gia đình chịu hậu quả</div>
+        <p class="pain-body" data-i18n="pain2_b">Tiền học của con, tiền trả góp, sinh hoạt phí — tất cả không dừng lại khi thu nhập dừng. Ai sẽ thay bạn gánh những thứ đó?</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-num">03</div>
+        <div class="pain-title" data-i18n="pain3_t">Tiết kiệm ngân hàng đang mất giá thầm lặng</div>
+        <p class="pain-body" data-i18n="pain3_b">Lãi suất tiết kiệm 5–6%/năm, lạm phát thực tế 7–10%. Tiền bạn gửi đang âm thầm giảm sức mua mỗi năm mà không ai nhắc bạn điều đó.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" class="section">
+  <div class="container">
+    <div class="sol-grid fade">
+      <div class="sol-left">
+        <p class="eyebrow" style="color:var(--teal2)" data-i18n="sol_eyebrow">Cơ chế hoạt động</p>
+        <h2 style="margin-top:12px" data-i18n-html="sol_h2">Bảo vệ <em>và</em><br>sinh lời —<br>cùng một lúc</h2>
+        <p data-i18n="sol_p">Bảo hiểm tài chính không phải "đóng tiền rồi mất". Phần lớn phí đóng vào được tích lũy, đầu tư vào quỹ và tăng trưởng theo thời gian — trong khi bạn vẫn được bảo vệ toàn diện.</p>
+      </div>
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th></th>
+              <th class="bk" data-i18n="tbl_h1">Gửi tiết kiệm</th>
+              <th class="bh" data-i18n="tbl_h2">Bảo hiểm tài chính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="tbl_r1">Lợi suất</td><td class="bk">5–6% / năm</td><td class="bh"><span class="chk">✓</span> 6–10% / năm</td></tr>
+            <tr><td data-i18n="tbl_r2">Bảo vệ rủi ro</td><td class="bk"><span class="crs">✗</span> <span data-i18n="tbl_no">Không</span></td><td class="bh"><span class="chk">✓</span> <span data-i18n="tbl_protect">Đến 2 tỷ+</span></td></tr>
+            <tr><td data-i18n="tbl_r3">Bệnh hiểm nghèo</td><td class="bk"><span class="crs">✗</span> <span data-i18n="tbl_no">Không</span></td><td class="bh"><span class="chk">✓</span> <span data-i18n="tbl_full">Chi trả 100%</span></td></tr>
+            <tr><td data-i18n="tbl_r4">Quỹ hưu trí</td><td class="bk" data-i18n="tbl_self">Tự quản lý</td><td class="bh"><span class="chk">✓</span> <span data-i18n="tbl_auto">Tự động tích lũy</span></td></tr>
+            <tr><td data-i18n="tbl_r5">Miễn thuế</td><td class="bk"><span class="crs">✗</span></td><td class="bh"><span class="chk">✓</span> <span data-i18n="tbl_tax">Theo quy định</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits" class="section">
+  <div class="container">
+    <div class="ben-header fade">
+      <p class="eyebrow" data-i18n="ben_eyebrow">Bạn nhận được gì</p>
+      <h2 style="margin-top:12px" data-i18n-html="ben_h2">5 điều thay đổi<br>khi có kế hoạch đúng</h2>
+    </div>
+    <div class="ben-grid fade">
+      <div class="ben-card">
+        <div class="ben-num">01</div>
+        <div class="ben-rule"></div>
+        <h3 class="ben-title" data-i18n="ben1_t">Gia đình được bảo vệ dù điều gì xảy ra</h3>
+        <p class="ben-body" data-i18n="ben1_b">Số tiền bảo vệ cam kết luôn ở đó — không phụ thuộc vào tình hình tài chính của bạn lúc đó.</p>
+      </div>
+      <div class="ben-card">
+        <div class="ben-num">02</div>
+        <div class="ben-rule"></div>
+        <h3 class="ben-title" data-i18n="ben2_t">Tiền tự tích lũy mỗi tháng, bạn không cần nhớ</h3>
+        <p class="ben-body" data-i18n="ben2_b">Cơ chế tự động — phần phí đầu tư vào quỹ và tăng trưởng ngay cả khi bạn bận rộn.</p>
+      </div>
+      <div class="ben-card">
+        <div class="ben-num">03</div>
+        <div class="ben-rule"></div>
+        <h3 class="ben-title" data-i18n="ben3_t">Viện phí không còn là nỗi lo lớn nhất</h3>
+        <p class="ben-body" data-i18n="ben3_b">Điều trị, phẫu thuật, bệnh hiểm nghèo — có quỹ riêng lo, không cần bán tài sản hay vay mượn.</p>
+      </div>
+      <div class="ben-card">
+        <div class="ben-num">04</div>
+        <div class="ben-rule"></div>
+        <h3 class="ben-title" data-i18n="ben4_t">Kế hoạch khớp với thu nhập thực tế của bạn</h3>
+        <p class="ben-body" data-i18n="ben4_b">Không có gói cứng. Mức phí, thời hạn, quyền lợi được thiết kế riêng — không phải copy từ người khác.</p>
+      </div>
+      <div class="ben-card">
+        <div class="ben-num">05</div>
+        <div class="ben-rule"></div>
+        <h3 class="ben-title" data-i18n="ben5_t">Có người đồng hành thực sự, không chỉ bán xong thôi</h3>
+        <p class="ben-body" data-i18n="ben5_b">Từ chọn gói, theo dõi quỹ, đến hỗ trợ bồi thường — Paris Phương ở đó suốt hành trình.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IUL CALCULATOR -->
+<section id="iul-calc" class="section">
+  <div class="container">
+    <div class="iul-inner fade">
+      <div class="iul-intro">
+        <p class="eyebrow" data-i18n="iul_eyebrow">Mô phỏng nhanh</p>
+        <h2 style="margin-top:12px" data-i18n-html="iul_h2">Tính toán<br><em>IUL</em></h2>
+        <p data-i18n="iul_intro">Nhập tuổi và mức tiết kiệm hàng tháng để xem ước tính quyền lợi bảo hiểm, giá trị tích lũy đến tuổi 67 và thu nhập miễn thuế hàng năm.</p>
+      </div>
+      <div class="iul-panel">
+        <div class="iul-fields">
+          <div class="field">
+            <label data-i18n="iul_label_age">Tuổi hiện tại (30 – 55)</label>
+            <input type="number" id="iulAge" min="30" max="55" value="30">
+          </div>
+          <div class="field">
+            <label data-i18n="iul_label_monthly">Tiết kiệm hàng tháng (USD $)</label>
+            <input type="number" id="iulMonthly" min="300" value="400">
+          </div>
+        </div>
+        <div class="iul-results">
+          <div class="iul-result-item">
+            <h3 data-i18n="iul_res1">Quyền lợi bảo hiểm ban đầu</h3>
+            <div class="iul-value" id="iulCoverage">$0</div>
+          </div>
+          <div class="iul-result-item">
+            <h3 data-i18n="iul_res2">Giá trị tích lũy dự kiến tuổi 67</h3>
+            <div class="iul-value" id="iulCashValue">$0</div>
+          </div>
+          <div class="iul-result-item">
+            <h3 data-i18n="iul_res3">Thu nhập miễn thuế hàng năm dự kiến</h3>
+            <div class="iul-value" id="iulIncome">$0</div>
+          </div>
+        </div>
+        <p class="iul-note" data-i18n="iul_note">* Số liệu mang tính minh họa, lãi suất giả định 6.5%/năm. Kết quả thực tế phụ thuộc hợp đồng và điều khoản sản phẩm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="testi-header fade">
+      <p class="eyebrow" data-i18n="testi_eyebrow">Khách hàng nói gì</p>
+      <h2 style="margin-top:12px" data-i18n-html="testi_h2">Họ đã bắt đầu —<br>cuộc sống thay&nbsp;đổi<br>thế&nbsp;nào</h2>
+    </div>
+    <div class="testi-grid fade">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-i18n="testi1_text">Chị Paris giải thích từng đồng đóng đi đâu, sinh lời bao nhiêu. Mình không cảm giác bị bán hàng — mà được tư vấn thật sự.</p>
+        <div class="testi-author">
+          <div class="testi-av kh1">NH</div>
+          <div>
+            <div class="testi-name">Nguyễn Thị Hoa</div>
+            <div class="testi-job" data-i18n="testi1_job">Giáo viên · 38 tuổi · 2 con</div>
+          </div>
+        </div>
+        <div class="testi-result" data-i18n="testi1_result">✓ Quỹ giáo dục 500 triệu · Viện phí được hỗ trợ</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-i18n="testi2_text">Ban đầu mình nghĩ bảo hiểm là tiêu tiền vô ích. Sau 3 năm nhìn lại giá trị tài khoản — quyết định đúng nhất là bắt đầu sớm.</p>
+        <div class="testi-author">
+          <div class="testi-av kh2">TL</div>
+          <div>
+            <div class="testi-name">Trần Minh Long</div>
+            <div class="testi-job" data-i18n="testi2_job">Kỹ sư phần mềm · 32 tuổi</div>
+          </div>
+        </div>
+        <div class="testi-result" data-i18n="testi2_result">✓ Tích lũy 185 triệu sau 3 năm · Bảo vệ 1.2 tỷ</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text" data-i18n="testi3_text">Mình là chủ doanh nghiệp, thu nhập không đều. Chị thiết kế gói linh hoạt theo dòng tiền — tích lũy riêng khỏi công ty, yên tâm hơn nhiều.</p>
+        <div class="testi-author">
+          <div class="testi-av kh3">PD</div>
+          <div>
+            <div class="testi-name">Phạm Đức Anh</div>
+            <div class="testi-job" data-i18n="testi3_job">Chủ DN logistics · 44 tuổi</div>
+          </div>
+        </div>
+        <div class="testi-result" data-i18n="testi3_result">✓ Tách tài sản cá nhân · Hưu trí 2 tỷ sau 15 năm</div>
+      </div>
+    </div>
+
+    <div class="case-wrap fade">
+      <div class="case-side">
+        <div class="case-label" data-i18n="case_before">Trước khi gặp Paris Phương</div>
+        <div class="case-points">
+          <div class="case-pt"><div class="case-dot"></div><div class="case-pt-text" data-i18n="case_pt1">Thu nhập 35 triệu/tháng, gửi tiết kiệm 5 triệu, lãi 5.5%/năm</div></div>
+          <div class="case-pt"><div class="case-dot"></div><div class="case-pt-text" data-i18n="case_pt2">Không bảo hiểm — ốm nặng phải bán xe, vay mượn</div></div>
+          <div class="case-pt"><div class="case-dot"></div><div class="case-pt-text" data-i18n="case_pt3">Không kế hoạch hưu trí, không quỹ giáo dục cho con</div></div>
+        </div>
+        <div class="case-footer" data-i18n="case_footer1">Anh Tuấn — Trưởng phòng kinh doanh, 36 tuổi</div>
+      </div>
+      <div class="case-side after">
+        <div class="case-label" data-i18n="case_after">Sau 12 tháng có kế hoạch</div>
+        <div class="case-points">
+          <div class="case-pt"><div class="case-dot teal"></div><div class="case-pt-text" style="color:rgba(255,255,255,0.85)" data-i18n="case_pt_a1">Đóng 6 triệu/tháng — bảo vệ 1.5 tỷ, tích lũy 7–9%/năm</div></div>
+          <div class="case-pt"><div class="case-dot teal"></div><div class="case-pt-text" style="color:rgba(255,255,255,0.85)" data-i18n="case_pt_a2">Viện phí được chi trả — không cần động tiết kiệm</div></div>
+          <div class="case-pt"><div class="case-dot teal"></div><div class="case-pt-text" style="color:rgba(255,255,255,0.85)" data-i18n="case_pt_a3">Quỹ giáo dục 800 triệu · Hưu trí 3 tỷ sau 20 năm</div></div>
+        </div>
+        <div class="case-footer" data-i18n="case_footer2">Thêm 1 triệu/tháng — đổi lại toàn bộ bảo vệ + tương lai</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FORM -->
+<section id="cta-form" class="section">
+  <div class="container">
+    <div class="cta-inner fade">
+      <div class="cta-left">
+        <p class="eyebrow" data-i18n="cta_eyebrow">Bắt đầu ngay hôm nay</p>
+        <h2 style="margin-top:12px" data-i18n-html="cta_h2">Kế hoạch tốt nhất<br>là kế hoạch<br><em>bắt đầu sớm nhất</em></h2>
+        <p data-i18n="cta_p">Mỗi năm trì hoãn = phí cao hơn, quyền lợi ít hơn, tích lũy ngắn hơn. Tư vấn hoàn toàn miễn phí và không có bất kỳ ràng buộc nào.</p>
+        <div class="cta-features">
+          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f1">Tư vấn 1–1 với Paris Phương trực tiếp</span></div>
+          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f2">Nhận bản minh họa quyền lợi chi tiết bằng văn bản</span></div>
+          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f3">So sánh đa hãng — chọn gói phù hợp nhất</span></div>
+          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f4">Không có áp lực quyết định ngay</span></div>
+        </div>
+      </div>
+      <div class="cta-card" id="cfWrap">
+        <div id="cfContent">
+          <div class="form-overline" data-i18n="form_c_overline">Điền thông tin</div>
+          <form id="cForm" novalidate>
+            <div class="field">
+              <label data-i18n="label_name">Họ và tên <span class="req">*</span></label>
+              <input type="text" name="ho_ten" placeholder="Nguyễn Văn A" data-i18n-placeholder="ph_name">
+              <div class="field-msg" id="ce1" data-i18n="err_name">Vui lòng nhập họ tên</div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label data-i18n="label_phone">Số điện thoại <span class="req">*</span></label>
+                <input type="tel" name="sdt" placeholder="090 xxx xxxx" inputmode="numeric">
+                <div class="field-msg" id="ce2" data-i18n="err_phone_fmt">Số chưa đúng định dạng</div>
+              </div>
+              <div class="field">
+                <label data-i18n="label_income">Thu nhập / tháng <span class="req">*</span></label>
+                <select name="thu_nhap">
+                  <option value="" disabled selected data-i18n="sel_income_def">Chọn mức</option>
+                  <option data-i18n="income1">Dưới 15 triệu</option>
+                  <option data-i18n="income2">15–30 triệu</option>
+                  <option data-i18n="income3">30–50 triệu</option>
+                  <option data-i18n="income4">Trên 50 triệu</option>
+                </select>
+                <div class="field-msg" id="ce3" data-i18n="err_income">Vui lòng chọn</div>
+              </div>
+            </div>
+            <div class="field">
+              <label data-i18n="label_need">Nhu cầu chính</label>
+              <select name="nhu_cau">
+                <option value="" disabled selected data-i18n="sel_need_c_def">Bạn quan tâm điều gì nhất?</option>
+                <option data-i18n="need_c1">Bảo vệ gia đình khi có rủi ro</option>
+                <option data-i18n="need_c2">Tích lũy / đầu tư dài hạn</option>
+                <option data-i18n="need_c3">Chuẩn bị cho hưu trí</option>
+                <option data-i18n="need_c4">Quỹ giáo dục cho con</option>
+                <option data-i18n="need_c5">Kế hoạch tài chính doanh nghiệp</option>
+              </select>
+            </div>
+            <p class="form-consent" data-i18n-html="form_consent">Bằng việc gửi form, bạn đồng ý với <a href="terms.html" target="_blank">Điều khoản dịch vụ</a> và <a href="privacy.html" target="_blank">Chính sách bảo mật</a>.</p>
+            <button type="submit" class="btn-submit" id="cBtn">
+              <span id="cTxt" data-i18n="btn_c_submit">Nhận kế hoạch tài chính miễn phí</span>
+              <span class="btn-arr" id="cArr">→</span>
+              <div class="spinner" id="cSpin"></div>
+            </button>
+            <div class="privacy">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span data-i18n="privacy_c">Bảo mật tuyệt đối. Tư vấn miễn phí, không ép mua.</span>
+            </div>
+          </form>
+        </div>
+        <div class="success-screen" id="cSuccess">
+          <div class="success-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0e5c6b" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3 data-i18n="success_c_title">Đã nhận thông tin!</h3>
+          <p data-i18n-html="success_c_text">Paris Phương sẽ gọi cho bạn trong vòng <strong>30 phút</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="faq-inner fade">
+      <div class="faq-left">
+        <p class="eyebrow" data-i18n="faq_eyebrow">Giải đáp thắc mắc</p>
+        <h2 style="margin-top:12px" data-i18n-html="faq_h2">Những câu hỏi<br>hay gặp nhất</h2>
+        <p data-i18n="faq_intro">Không có câu hỏi nào là ngớ ngẩn. Đây là những điều khách hàng thường hỏi trước khi bắt đầu.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-btn"><span data-i18n="faq1_q">Phí bảo hiểm tài chính có cao không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq1_a">Mức phí tối thiểu từ 3–5 triệu/tháng — nhưng đây là tiền bạn tích lũy cho chính mình, không phải chi phí. Sau khi kết thúc hợp đồng, bạn nhận lại toàn bộ giá trị tài khoản, thường cao hơn nhiều so với tổng phí đã đóng. Paris Phương sẽ thiết kế mức phí phù hợp với thu nhập thực tế của bạn.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn"><span data-i18n="faq2_q">Tôi sợ mất tiền nếu dừng đóng giữa chừng?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq2_a">Sau 2–3 năm đóng phí, tài khoản đã có giá trị nhất định. Nếu cần dừng, bạn có thể tạm hoãn đóng phí (dùng giá trị tài khoản duy trì hợp đồng) hoặc rút một phần. Bạn sẽ không mất trắng. Paris Phương giải thích rõ từng tình huống trước khi ký.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn"><span data-i18n="faq3_q">Khi cần bồi thường, thủ tục có lâu không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq3_a">Thủ tục bồi thường hiện nay thường 5–15 ngày làm việc với đủ hồ sơ. Paris Phương hỗ trợ trực tiếp toàn bộ quá trình — chuẩn bị hồ sơ, nộp, theo dõi. Bạn không phải tự xoay sở một mình.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn"><span data-i18n="faq4_q">Làm sao biết tư vấn viên nói thật?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq4_a">Paris Phương cung cấp bản minh họa quyền lợi chi tiết bằng văn bản trước khi bạn quyết định — không có con số nào chỉ nói miệng. Bạn có thể so sánh nhiều gói, hỏi thêm bất cứ lúc nào, không có áp lực chốt ngay.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn"><span data-i18n="faq5_q">Tôi đã có BHXH rồi, cần thêm không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq5_a">BHXH bảo vệ ở mức tối thiểu — viện phí nhà nước, lương hưu cơ bản 3–6 triệu/tháng. Bảo hiểm tài chính bổ sung những thứ BHXH không có: bệnh hiểm nghèo, bảo vệ thu nhập, tích lũy đầu tư và mức hưu trí đủ sống theo tiêu chuẩn hiện tại.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn"><span data-i18n="faq6_q">Tôi còn trẻ, chưa cần vội đúng không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq6_a">Bắt đầu ở 28 thay vì 35 giúp bạn đóng phí thấp hơn 20–30% cho cùng mức quyền lợi, và thêm 7 năm tích lũy tạo ra chênh lệch tài sản rất lớn khi về hưu. Rủi ro không đợi bạn "già đủ".</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-btn"><span data-i18n="faq7_q">Thủ tục đăng ký có phức tạp không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq7_a">Chỉ cần CMND/CCCD và vài phút điền thông tin. Paris Phương xử lý toàn bộ phần còn lại. Hợp đồng thường có hiệu lực trong 3–7 ngày làm việc.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section id="footer-cta">
+  <div class="container">
+    <div class="footer-cta-inner fade">
+      <div>
+        <p class="eyebrow" style="color:var(--teal2)" data-i18n="ft_eyebrow">Sẵn sàng chưa?</p>
+        <h2 style="margin-top:12px" data-i18n-html="ft_h2">Để lại số —<br>Paris Phương<br>sẽ gọi cho <em>bạn</em></h2>
+        <p data-i18n-html="ft_p">Tư vấn miễn phí · Không ràng buộc<br>Phản hồi trong 30 phút giờ hành chính</p>
+      </div>
+      <div>
+        <div class="footer-form" id="ftWrap">
+          <input type="tel" id="ftPhone" placeholder="Số điện thoại của bạn" inputmode="numeric" data-i18n-placeholder="ft_ph">
+          <p class="form-consent form-consent--dark" data-i18n-html="form_consent">Bằng việc gửi form, bạn đồng ý với <a href="terms.html" target="_blank">Điều khoản dịch vụ</a> và <a href="privacy.html" target="_blank">Chính sách bảo mật</a>.</p>
+          <button class="btn-teal" onclick="submitFooter()" data-i18n="ft_btn">Gọi cho tôi →</button>
+        </div>
+        <div class="footer-note" id="ftNote" data-i18n="ft_note">Thông tin bảo mật tuyệt đối. Không spam.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy" data-i18n="footer_copy">© 2026 Paris Phương · Cố vấn Tài chính Cá nhân · Số liệu minh họa mang tính tham khảo, không phải cam kết lợi nhuận.</p>
+  <div class="footer-links">
+    <a href="terms.html" data-i18n="link_terms">Điều khoản dịch vụ</a>
+    <span>·</span>
+    <a href="privacy.html" data-i18n="link_privacy">Chính sách bảo mật</a>
+  </div>
+</footer>
+
+<script>
+/* ── BILINGUAL (VI / EN) ── */
+const I18N_EN = {
+  meta_title: 'Paris Phuong — Personal Financial Advisor',
+  meta_desc: 'Personalized financial planning — protect your family, build sustainable wealth.',
+  nav_cta: 'Free consultation',
+  nav_about: 'About',
+  nav_benefits: 'Benefits',
+  nav_iul: 'IUL Calculator',
+  nav_testimonials: 'Clients',
+  hero_kicker: 'Personal financial advisor',
+  hero_h1: 'The&nbsp;money&nbsp;you&nbsp;earn<br>deserves&nbsp;to<br><em>work</em>&nbsp;for&nbsp;you',
+  hero_deck: 'Not selling insurance — building real financial plans. Protect what matters, grow what you want, with someone you trust.',
+  byline_title: '7 years · MDRT · Sun Life · Manulife · Prudential · AIA',
+  stat1: 'Clients<br>protected',
+  stat_val2: '15B+',
+  stat2: 'Benefits<br>paid out',
+  stat3: 'Leading<br>insurers',
+  form_h_overline: 'Free consultation',
+  form_h_headline: 'Get a plan<br>made just for you',
+  form_h_sub: 'Paris Phuong will reach out within 30 minutes.',
+  label_name: 'Full name <span class="req">*</span>',
+  label_phone: 'Phone number <span class="req">*</span>',
+  label_income: 'Monthly income <span class="req">*</span>',
+  label_need: 'Primary need',
+  ph_name: 'John Doe',
+  err_name: 'Please enter your name',
+  err_phone: 'Invalid phone number',
+  err_phone_fmt: 'Invalid phone format',
+  err_income: 'Please select an option',
+  sel_income_def: 'Select range',
+  income1: 'Under 15M VND',
+  income2: '15–30M VND',
+  income3: '30–50M VND',
+  income4: 'Over 50M VND',
+  sel_need_def: 'Select',
+  need1: 'Family protection',
+  need2: 'Long-term savings',
+  need3: 'Retirement',
+  need4: "Children's education",
+  need5: 'Business finance',
+  btn_h_submit: 'Get free consultation',
+  form_consent: 'By submitting this form, you agree to our <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.',
+  privacy_h: 'Fully confidential. No third-party sharing. No pressure to buy.',
+  success_h_title: 'Received!',
+  success_h_text: 'Paris Phuong will contact you<br>within <strong>30 minutes</strong>.',
+  ticker_exp: '7 years experience',
+  ticker_clients: '200+ clients',
+  partners_label: 'Partnering with leading insurers',
+  intro_quote: '"People often talk about saving money — but what you really need to accumulate is <em>peace of mind</em>." <cite>— Paris Phuong</cite>',
+  intro_p1: 'Financial insurance is not buying a piece of paper and forgetting it. It is a decision you make today to ensure that — no matter what happens — the people you love are taken care of.',
+  intro_p2: 'With 7 years alongside 200+ families and businesses, Paris Phuong does not follow a script — she listens and designs a plan that truly fits your life.',
+  about_eyebrow: 'About Paris Phuong',
+  about_h2: 'Someone you trust<br>who <em>walks with you</em><br>the whole journey',
+  about_p1: 'After 7 years working with 200+ families and businesses, Paris Phuong understands that everyone has a different financial story — and no single product fits all.',
+  about_p2: 'Unlike typical advisors, Paris Phuong partners with all 4 leading insurers — to find the best plan for each client, instead of selling the only product she has.',
+  about_hl1: 'Clients<br>protected',
+  about_num2: '7 years',
+  about_hl2: 'Industry<br>experience',
+  about_num3: '15B+',
+  about_hl3: 'Benefits<br>paid out',
+  about_hl4: '3 years<br>in a row',
+  pain_eyebrow: 'What no one says out loud',
+  pain_h2: 'Why is your&nbsp;income<br>still not safe&nbsp;enough?',
+  pain_right: 'Most people do the right things — work hard, save, put money in the bank. Yet there are risks no channel can protect against. Here are three things many clients only realize when it is too late.',
+  pain1_t: 'One event can wipe out years of savings',
+  pain1_b: 'Stage 3 cancer treatment at a private hospital can cost 800M – 1.2B VND. Without a protection fund, where will that money come from?',
+  pain2_t: 'When the breadwinner is gone — the whole family suffers',
+  pain2_b: 'School fees, loan payments, living costs — none of them stop when income stops. Who will carry that burden for you?',
+  pain3_t: 'Bank savings are silently losing value',
+  pain3_b: 'Savings interest is 5–6%/year while real inflation is 7–10%. Your deposits quietly lose purchasing power every year — and no one reminds you.',
+  sol_eyebrow: 'How it works',
+  sol_h2: 'Protection <em>and</em>&nbsp;returns<br>at the same&nbsp;time',
+  sol_p: 'Financial insurance is not "pay and lose". Most premiums are accumulated, invested in funds and grow over time — while you stay fully protected.',
+  tbl_h1: 'Bank savings',
+  tbl_h2: 'Financial insurance',
+  tbl_r1: 'Returns',
+  tbl_r2: 'Risk protection',
+  tbl_r3: 'Critical illness',
+  tbl_r4: 'Retirement fund',
+  tbl_r5: 'Tax benefits',
+  tbl_no: 'None',
+  tbl_protect: 'Up to 2B+ VND',
+  tbl_full: '100% coverage',
+  tbl_self: 'Self-managed',
+  tbl_auto: 'Auto accumulation',
+  tbl_tax: 'As regulated',
+  ben_eyebrow: 'What you get',
+  ben_h2: '5 things that change<br>with the right plan',
+  ben1_t: 'Your family is protected no matter what',
+  ben1_b: 'The protection amount is guaranteed — regardless of your financial situation at the time.',
+  ben2_t: 'Money accumulates monthly — you do not have to remember',
+  ben2_b: 'Automatic mechanism — premiums are invested in funds and grow even when you are busy.',
+  ben3_t: 'Medical bills are no longer the biggest worry',
+  ben3_b: 'Treatment, surgery, critical illness — a dedicated fund covers it without selling assets or borrowing.',
+  ben4_t: 'A plan that matches your real income',
+  ben4_b: 'No rigid packages. Premiums, terms and benefits are custom-designed — not copied from someone else.',
+  ben5_t: 'A true partner, not just a sale',
+  ben5_b: 'From choosing a plan to tracking funds and claims support — Paris Phuong is there throughout.',
+  iul_eyebrow: 'Quick simulation',
+  iul_h2: 'Calculate your<br><em>IUL</em>',
+  iul_intro: 'Enter your age and monthly savings to estimate initial insurance coverage, projected cash value at age 67, and projected annual tax-free income.',
+  iul_label_age: 'Current age (30 – 55)',
+  iul_label_monthly: 'Monthly savings amount (USD $)',
+  iul_btn: 'Calculate',
+  iul_res1: 'Initial insurance coverage',
+  iul_res2: 'Projected cash value at age 67',
+  iul_res3: 'Projected annual tax-free income',
+  iul_note: '* Illustrative figures only, assuming 6.5%/year growth. Actual results depend on contract terms and product conditions.',
+  testi_eyebrow: 'Client stories',
+  testi_h2: 'They started —<br>here\'s how<br>life&nbsp;changed',
+  testi1_text: 'Paris explained where every premium goes and how much it earns. I never felt sold to — I felt genuinely advised.',
+  testi1_job: 'Teacher · 38 · 2 children',
+  testi1_result: '✓ 500M education fund · Hospital fees covered',
+  testi2_text: 'At first I thought insurance was a waste. After 3 years looking at my account value — starting early was the best decision.',
+  testi2_job: 'Software engineer · 32',
+  testi2_result: '✓ 185M saved in 3 years · 1.2B protection',
+  testi3_text: 'I run a business with irregular income. She designed a flexible plan around cash flow — separate savings from the company, much more peace of mind.',
+  testi3_job: 'Logistics business owner · 44',
+  testi3_result: '✓ Personal assets separated · 2B retirement in 15 years',
+  case_before: 'Before meeting Paris Phuong',
+  case_pt1: 'Income 35M/month, saving 5M, 5.5%/year interest',
+  case_pt2: 'No insurance — serious illness meant selling the car, borrowing money',
+  case_pt3: 'No retirement plan, no education fund for children',
+  case_footer1: 'Anh Tuan — Sales manager, 36',
+  case_after: 'After 12 months with a plan',
+  case_pt_a1: 'Pay 6M/month — 1.5B protection, 7–9%/year growth',
+  case_pt_a2: 'Hospital fees paid — no need to touch savings',
+  case_pt_a3: '800M education fund · 3B retirement in 20 years',
+  case_footer2: 'Just 1M more/month — for full protection + future',
+  cta_eyebrow: 'Start today',
+  cta_h2: 'The best plan<br>is the one<br><em>you start earliest</em>',
+  cta_p: 'Every year you wait = higher premiums, fewer benefits, less accumulation. Consultation is completely free with no obligations.',
+  cta_f1: '1-on-1 consultation directly with Paris Phuong',
+  cta_f2: 'Detailed written benefit illustration',
+  cta_f3: 'Multi-insurer comparison — choose the best fit',
+  cta_f4: 'No pressure to decide immediately',
+  form_c_overline: 'Your details',
+  sel_need_c_def: 'What matters most to you?',
+  need_c1: 'Family protection when risks arise',
+  need_c2: 'Long-term savings / investment',
+  need_c3: 'Retirement preparation',
+  need_c4: "Children's education fund",
+  need_c5: 'Business financial planning',
+  btn_c_submit: 'Get free financial plan',
+  privacy_c: 'Fully confidential. Free consultation, no pressure to buy.',
+  success_c_title: 'Information received!',
+  success_c_text: 'Paris Phuong will call you within <strong>30 minutes</strong>.',
+  faq_eyebrow: 'Questions answered',
+  faq_h2: 'Most frequently<br>asked questions',
+  faq_intro: 'No question is silly. Here is what clients usually ask before getting started.',
+  faq1_q: 'Are financial insurance premiums expensive?',
+  faq1_a: 'Minimum premiums start from 3–5M VND/month — but this is money you accumulate for yourself, not a cost. When the contract ends, you receive the full account value, often much higher than total premiums paid. Paris Phuong will design premiums that fit your actual income.',
+  faq2_q: 'What if I stop paying mid-way?',
+  faq2_a: 'After 2–3 years of paying, your account already has value. If you need to stop, you can pause premiums (using account value to maintain the contract) or withdraw partially. You will not lose everything. Paris Phuong explains each scenario clearly before you sign.',
+  faq3_q: 'When claiming, is the process slow?',
+  faq3_a: 'Claims today usually take 5–15 business days with complete documents. Paris Phuong supports the entire process — preparing files, submitting and tracking. You do not have to handle it alone.',
+  faq4_q: 'How do I know the advisor is telling the truth?',
+  faq4_a: 'Paris Phuong provides a detailed written benefit illustration before you decide — no numbers are verbal only. You can compare multiple plans, ask anytime, with no pressure to sign immediately.',
+  faq5_q: 'I already have social insurance — do I need more?',
+  faq5_a: 'Social insurance covers basics — public hospital fees, basic pension of 3–6M VND/month. Financial insurance adds what social insurance lacks: critical illness, income protection, investment accumulation and a retirement level that matches today\'s living standards.',
+  faq6_q: 'I am still young — no rush, right?',
+  faq6_a: 'Starting at 28 instead of 35 means 20–30% lower premiums for the same benefits, plus 7 extra years of accumulation — a huge difference at retirement. Risk does not wait until you are "old enough".',
+  faq7_q: 'Is registration complicated?',
+  faq7_a: 'Just your ID card and a few minutes to fill in details. Paris Phuong handles the rest. Contracts usually take effect within 3–7 business days.',
+  ft_eyebrow: 'Ready?',
+  ft_h2: 'Leave your number —<br>Paris Phuong<br>will call <em>you</em>',
+  ft_p: 'Free consultation · No obligation<br>Response within 30 minutes during business hours',
+  ft_ph: 'Your phone number',
+  ft_btn: 'Call me →',
+  ft_note: 'Fully confidential. No spam.',
+  footer_copy: '© 2026 Paris Phuong · Personal Financial Advisor · Illustrations are for reference only, not profit guarantees.',
+  link_terms: 'Terms of Service',
+  link_privacy: 'Privacy Policy',
+  err_generic: 'Something went wrong. Please contact us directly via Zalo.',
+  footer_err: '⚠ Invalid phone number format',
+  footer_success: '✓ Number received.<br>Paris Phuong will call within 30 minutes!',
+  footer_fail: 'Error, please try again.'
+};
+
+let currentLang = 'vi';
+const i18nCache = new Map();
+
+function cacheI18nDefaults() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    if (!i18nCache.has(el)) i18nCache.set(el, { type: 'text', vi: el.innerHTML });
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    if (!i18nCache.has(el)) i18nCache.set(el, { type: 'html', vi: el.innerHTML });
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    if (!i18nCache.has(el)) i18nCache.set(el, { type: 'placeholder', vi: el.placeholder });
+  });
+  document.querySelectorAll('[data-i18n-content]').forEach(el => {
+    if (!i18nCache.has(el)) i18nCache.set(el, { type: 'content', vi: el.getAttribute('content') });
+  });
+  const titleEl = document.querySelector('title[data-i18n]');
+  if (titleEl && !i18nCache.has(titleEl)) i18nCache.set(titleEl, { type: 'title', vi: titleEl.textContent });
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('pp_lang', lang);
+  document.documentElement.lang = lang;
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const cached = i18nCache.get(el);
+    if (lang === 'en' && I18N_EN[key]) {
+      el.innerHTML = I18N_EN[key];
+    } else if (cached) {
+      el.innerHTML = cached.vi;
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const key = el.dataset.i18nHtml;
+    const cached = i18nCache.get(el);
+    if (lang === 'en' && I18N_EN[key]) {
+      el.innerHTML = I18N_EN[key];
+    } else if (cached) {
+      el.innerHTML = cached.vi;
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    const cached = i18nCache.get(el);
+    if (lang === 'en' && I18N_EN[key]) {
+      el.placeholder = I18N_EN[key];
+    } else if (cached) {
+      el.placeholder = cached.vi;
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-content]').forEach(el => {
+    const key = el.dataset.i18nContent;
+    const cached = i18nCache.get(el);
+    if (lang === 'en' && I18N_EN[key]) {
+      el.setAttribute('content', I18N_EN[key]);
+    } else if (cached) {
+      el.setAttribute('content', cached.vi);
+    }
+  });
+
+  const titleEl = document.querySelector('title[data-i18n]');
+  if (titleEl) {
+    const key = titleEl.dataset.i18n;
+    const cached = i18nCache.get(titleEl);
+    titleEl.textContent = (lang === 'en' && I18N_EN[key]) ? I18N_EN[key] : cached.vi;
+  }
+
+  document.getElementById('langToggleLabel').textContent = lang === 'vi' ? 'EN' : 'VI';
+  document.getElementById('langToggle').setAttribute('aria-label', lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt');
+  document.getElementById('langToggle').title = lang === 'vi' ? 'English' : 'Tiếng Việt';
+
+  document.body.classList.remove('lang-pending');
+  document.getElementById('langModal').classList.remove('open');
+  if (typeof calculateIUL === 'function') calculateIUL();
+}
+
+function initLang() {
+  cacheI18nDefaults();
+  const saved = localStorage.getItem('pp_lang');
+  if (saved === 'en' || saved === 'vi') {
+    applyLang(saved);
+  } else {
+    document.body.classList.add('lang-pending');
+    document.getElementById('langModal').classList.add('open');
+  }
+
+  document.querySelectorAll('[data-set-lang]').forEach(btn => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.setLang));
+  });
+
+  document.getElementById('langToggle').addEventListener('click', () => {
+    applyLang(currentLang === 'vi' ? 'en' : 'vi');
+  });
+}
+
+initLang();
+</script>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_URL_HERE/exec";
+
+function utm(p) { return new URLSearchParams(location.search).get(p) || ''; }
+
+function setLoad(ids, on) {
+  const [btn,txt,arr,spn] = ids.map(id => document.getElementById(id));
+  btn.disabled = on;
+  txt.style.display = on ? 'none' : '';
+  arr.style.display = on ? 'none' : '';
+  spn.style.display = on ? 'block' : 'none';
+}
+
+function validate(formId, errIds) {
+  const f = document.getElementById(formId);
+  const ten = f.querySelector('[name="ho_ten"]');
+  const sdt = f.querySelector('[name="sdt"]');
+  const thu = f.querySelector('[name="thu_nhap"]');
+  let ok = true;
+
+  [ten, sdt, thu].forEach(el => el?.classList.remove('err'));
+  errIds.forEach(id => document.getElementById(id)?.classList.remove('on'));
+
+  if (ten && !ten.value.trim()) { ten.classList.add('err'); document.getElementById(errIds[0]).classList.add('on'); ok = false; }
+  if (sdt) {
+    const v = sdt.value.replace(/\s/g,'');
+    if (!/^0[3-9]\d{8}$/.test(v)) { sdt.classList.add('err'); document.getElementById(errIds[1]).classList.add('on'); ok = false; }
+  }
+  if (thu && !thu.value) { thu.classList.add('err'); document.getElementById(errIds[2]).classList.add('on'); ok = false; }
+  return ok;
+}
+
+async function doSubmit(payload, btnIds, contentId, successId) {
+  setLoad(btnIds, true);
+  if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { event_category: 'form', event_label: payload.nhu_cau || '', thu_nhap: payload.thu_nhap, utm_source: payload.utm_source });
+  try {
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    document.getElementById(contentId).style.display = 'none';
+    document.getElementById(successId).classList.add('on');
+  } catch(e) {
+    alert(currentLang === 'en' ? I18N_EN.err_generic : 'Có lỗi xảy ra. Vui lòng liên hệ trực tiếp qua Zalo.');
+    setLoad(btnIds, false);
+  }
+}
+
+document.getElementById('hForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate('hForm', ['he1','he2','he3'])) return;
+  const f = e.target;
+  await doSubmit({ ho_ten: f.ho_ten.value.trim(), sdt: f.sdt.value.replace(/\s/g,''), thu_nhap: f.thu_nhap.value, nhu_cau: f.nhu_cau.value, utm_source: utm('utm_source'), utm_medium: utm('utm_medium'), form: 'hero' }, ['hBtn','hTxt','hArr','hSpin'], 'hfContent', 'hSuccess');
+});
+
+document.getElementById('cForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!validate('cForm', ['ce1','ce2','ce3'])) return;
+  const f = e.target;
+  await doSubmit({ ho_ten: f.ho_ten.value.trim(), sdt: f.sdt.value.replace(/\s/g,''), thu_nhap: f.thu_nhap.value, nhu_cau: f.nhu_cau.value, utm_source: utm('utm_source'), utm_medium: utm('utm_medium'), form: 'cta' }, ['cBtn','cTxt','cArr','cSpin'], 'cfContent', 'cSuccess');
+});
+
+async function submitFooter() {
+  const ph = document.getElementById('ftPhone').value.replace(/\s/g,'');
+  const note = document.getElementById('ftNote');
+  if (!/^0[3-9]\d{8}$/.test(ph)) {
+    note.textContent = currentLang === 'en' ? I18N_EN.footer_err : '⚠ Số điện thoại chưa đúng định dạng';
+    note.style.color = '#e9c46a'; return;
+  }
+  if (typeof gtag !== 'undefined') gtag('event','generate_lead',{event_category:'footer_form'});
+  try {
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ sdt: ph, utm_source: utm('utm_source'), form: 'footer' }) });
+    const msg = currentLang === 'en' ? I18N_EN.footer_success : '✓ Đã nhận số của bạn.<br>Paris Phương sẽ gọi trong 30 phút!';
+    document.getElementById('ftWrap').innerHTML = '<p style="color:#2a9d8f;font-size:15px;font-weight:500;line-height:1.6">' + msg + '</p>';
+  } catch(e) { note.textContent = currentLang === 'en' ? I18N_EN.footer_fail : 'Có lỗi, vui lòng thử lại.'; }
+}
+
+document.querySelectorAll('input,select').forEach(el => {
+  el.addEventListener('input', () => {
+    el.classList.remove('err');
+    const prefix = el.closest('form')?.id?.replace('Form','').replace('hF','h').replace('cF','c');
+    const map = { ho_ten: '1', sdt: '2', thu_nhap: '3' };
+    if (map[el.name]) document.getElementById((prefix||'')+'e'+map[el.name])?.classList.remove('on');
+  });
+});
+
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+['hForm','cForm'].forEach(id => {
+  let started = false;
+  document.getElementById(id)?.querySelectorAll('input,select').forEach(el => {
+    el.addEventListener('focus', () => { if (!started) { started = true; if (typeof gtag!=='undefined') gtag('event','form_start',{form_id:id}); } }, { once: true });
+  });
+});
+
+const obs = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } }), { threshold: 0.1 });
+document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+
+/* ── ANCHOR NAV & SMOOTH SCROLL ── */
+const NAV_OFFSET = 72;
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function smoothScrollTo(el) {
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET;
+  window.scrollTo({ top: Math.max(0, top), behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+}
+
+const navLinks = document.getElementById('navLinks');
+const navToggle = document.getElementById('navToggle');
+navToggle?.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', e => {
+    const hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    const target = document.querySelector(hash);
+    if (!target) return;
+    e.preventDefault();
+    smoothScrollTo(target);
+    history.replaceState(null, '', hash);
+    navLinks?.classList.remove('open');
+    navToggle?.setAttribute('aria-expanded', 'false');
+  });
+});
+
+if (location.hash) {
+  const hashTarget = document.querySelector(location.hash);
+  if (hashTarget) requestAnimationFrame(() => smoothScrollTo(hashTarget));
+}
+
+const navSections = ['about', 'benefits', 'iul-calc', 'testimonials', 'faq', 'cta-form']
+  .map(id => document.getElementById(id)).filter(Boolean);
+const navSpy = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    document.querySelectorAll('.nav-link').forEach(a => {
+      a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+    });
+  });
+}, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+navSections.forEach(el => navSpy.observe(el));
+
+function formatMoneyIUL(n) {
+  return '$' + Math.round(n).toLocaleString(currentLang === 'vi' ? 'vi-VN' : 'en-US');
+}
+
+function calculateIUL() {
+  const age = parseInt(document.getElementById('iulAge')?.value, 10);
+  const monthly = parseFloat(document.getElementById('iulMonthly')?.value);
+  if (!age || !monthly) return;
+  const annualSavings = monthly * 12;
+  const yearsToRetirement = 67 - age;
+  const coverage = annualSavings * 13;
+  let cashValue = 0;
+  for (let year = 1; year <= yearsToRetirement; year++) {
+    cashValue = (cashValue + annualSavings) * 1.065;
+  }
+  const annualIncome = cashValue * 0.101;
+  const cov = document.getElementById('iulCoverage');
+  const cash = document.getElementById('iulCashValue');
+  const inc = document.getElementById('iulIncome');
+  if (cov) cov.textContent = formatMoneyIUL(coverage);
+  if (cash) cash.textContent = formatMoneyIUL(cashValue);
+  if (inc) inc.textContent = formatMoneyIUL(annualIncome);
+}
+
+['iulAge', 'iulMonthly'].forEach(id => {
+  document.getElementById(id)?.addEventListener('input', calculateIUL);
+  document.getElementById(id)?.addEventListener('change', calculateIUL);
+});
+calculateIUL();
+
+function probeImage(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = src;
+  });
+}
+
+async function initImages() {
+  const hero = document.getElementById('heroPhoto');
+  if (hero) {
+    for (const src of ['images/paris-hero.jpg', 'images/paris-avatar.jpg']) {
+      if (await probeImage(src)) {
+        hero.style.backgroundImage = 'url("' + src + '")';
+        hero.classList.add('has-photo');
+        break;
+      }
+    }
+  }
+
+  const about = document.querySelector('.about-photo');
+  if (about && await probeImage('images/paris-working.jpg')) {
+    about.style.backgroundImage = 'url("images/paris-working.jpg")';
+  }
+
+  const certs = [
+    ['.cert-badge.c1', 'images/cert-mdrt.png'],
+    ['.cert-badge.c2', 'images/cert-award.png']
+  ];
+  for (const [sel, src] of certs) {
+    const el = document.querySelector(sel);
+    if (!el) continue;
+    if (await probeImage(src)) el.style.backgroundImage = 'url("' + src + '")';
+    else el.classList.add('no-img');
+  }
+
+  const kh = [
+    ['.testi-av.kh1', 'images/khach-1.jpg'],
+    ['.testi-av.kh2', 'images/khach-2.jpg'],
+    ['.testi-av.kh3', 'images/khach-3.jpg']
+  ];
+  for (const [sel, src] of kh) {
+    const el = document.querySelector(sel);
+    if (el && await probeImage(src)) el.classList.add('has-photo');
+  }
+}
+
+initImages();
+</script>
+</body>
+</html>

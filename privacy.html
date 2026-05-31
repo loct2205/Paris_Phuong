@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chính sách bảo mật — Paris Phương</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #141210; --ink2: #3a3530; --muted: #7a726a;
+  --teal: #0e5c6b; --teal-bg: #eaf5f3; --paper: #faf8f5;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px; line-height: 1.75;
+  color: var(--ink2); background: var(--paper);
+}
+.legal-header {
+  background: #fff; border-bottom: 1px solid rgba(0,0,0,0.06);
+  padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.legal-header a.brand {
+  font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+  color: var(--teal); text-decoration: none;
+}
+.legal-header a.back {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+}
+.legal-header a.back:hover { color: var(--teal); }
+.lang-btn {
+  font-size: 12px; font-weight: 500; padding: 6px 12px;
+  border: 1px solid rgba(0,0,0,0.1); border-radius: 20px;
+  background: #fff; cursor: pointer; color: var(--ink2);
+}
+.lang-btn:hover { border-color: var(--teal); color: var(--teal); }
+.legal-main { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+.legal-main h1 {
+  font-family: 'Playfair Display', serif; font-size: clamp(1.75rem, 4vw, 2.25rem);
+  color: var(--ink); margin-bottom: 8px; line-height: 1.2;
+}
+.legal-updated { font-size: 13px; color: var(--muted); margin-bottom: 36px; }
+.legal-main h2 {
+  font-family: 'Playfair Display', serif; font-size: 1.15rem;
+  color: var(--ink); margin: 32px 0 12px;
+}
+.legal-main p { margin-bottom: 14px; }
+.legal-main ul { margin: 0 0 14px 1.25rem; }
+.legal-main li { margin-bottom: 6px; }
+.legal-footer {
+  text-align: center; padding: 24px; font-size: 12px; color: var(--muted);
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+.legal-footer a { color: var(--teal); text-decoration: none; }
+.legal-footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header class="legal-header">
+  <a href="index.html" class="brand">Paris Phương</a>
+  <a href="index.html" class="back" data-i18n="back_home">← Về trang chủ</a>
+  <button type="button" class="lang-btn" id="langBtn">EN</button>
+</header>
+
+<main class="legal-main">
+  <h1 data-i18n="title">Chính sách bảo mật</h1>
+  <p class="legal-updated" data-i18n="updated">Cập nhật lần cuối: 31/05/2026</p>
+
+  <p data-i18n="intro">Paris Phương tôn trọng quyền riêng tư của bạn. Chính sách này mô tả cách chúng tôi thu thập, sử dụng, lưu trữ và bảo vệ thông tin cá nhân khi bạn truy cập website hoặc đăng ký tư vấn.</p>
+
+  <h2 data-i18n="s1_h">1. Thông tin chúng tôi thu thập</h2>
+  <p data-i18n="s1_p">Chúng tôi có thể thu thập các thông tin sau khi bạn điền form hoặc liên hệ:</p>
+  <ul>
+    <li data-i18n="s1_l1">Họ tên, số điện thoại, email</li>
+    <li data-i18n="s1_l2">Thông tin tài chính bạn tự nguyện cung cấp (thu nhập, mục tiêu, nhu cầu bảo hiểm)</li>
+    <li data-i18n="s1_l3">Dữ liệu kỹ thuật: địa chỉ IP, loại trình duyệt, thời gian truy cập (qua cookie hoặc công cụ phân tích)</li>
+  </ul>
+
+  <h2 data-i18n="s2_h">2. Mục đích sử dụng</h2>
+  <p data-i18n="s2_p">Thông tin được sử dụng để:</p>
+  <ul>
+    <li data-i18n="s2_l1">Liên hệ và tư vấn theo yêu cầu của bạn</li>
+    <li data-i18n="s2_l2">Cá nhân hóa nội dung tư vấn phù hợp với nhu cầu</li>
+    <li data-i18n="s2_l3">Cải thiện trải nghiệm website và chất lượng dịch vụ</li>
+    <li data-i18n="s2_l4">Tuân thủ nghĩa vụ pháp lý khi có yêu cầu từ cơ quan có thẩm quyền</li>
+  </ul>
+
+  <h2 data-i18n="s3_h">3. Chia sẻ thông tin</h2>
+  <p data-i18n="s3_p">Chúng tôi không bán hoặc cho thuê thông tin cá nhân của bạn. Thông tin chỉ được chia sẻ trong các trường hợp: (a) với đối tác bảo hiểm/tài chính khi cần thiết để xử lý hồ sơ theo sự đồng ý của bạn; (b) với nhà cung cấp dịch vụ kỹ thuật (hosting, email) có cam kết bảo mật; (c) khi pháp luật yêu cầu.</p>
+
+  <h2 data-i18n="s4_h">4. Lưu trữ và bảo mật</h2>
+  <p data-i18n="s4_p">Dữ liệu được lưu trữ trong thời gian cần thiết để phục vụ mục đích tư vấn và tuân thủ quy định. Chúng tôi áp dụng các biện pháp hợp lý (mã hóa kết nối HTTPS, hạn chế quyền truy cập nội bộ) để bảo vệ thông tin khỏi truy cập trái phép, mất mát hoặc lạm dụng.</p>
+
+  <h2 data-i18n="s5_h">5. Cookie và phân tích</h2>
+  <p data-i18n="s5_p">Website có thể sử dụng cookie và công cụ phân tích (ví dụ Google Analytics) để hiểu cách người dùng tương tác với trang. Bạn có thể tắt cookie trong cài đặt trình duyệt; một số tính năng có thể bị ảnh hưởng.</p>
+
+  <h2 data-i18n="s6_h">6. Quyền của bạn</h2>
+  <p data-i18n="s6_p">Bạn có quyền yêu cầu truy cập, chỉnh sửa hoặc xóa thông tin cá nhân đã cung cấp, và rút lại sự đồng ý nhận liên hệ tư vấn. Vui lòng liên hệ qua form hoặc số điện thoại trên trang chủ để thực hiện các quyền này.</p>
+
+  <h2 data-i18n="s7_h">7. Trẻ em</h2>
+  <p data-i18n="s7_p">Dịch vụ không hướng tới người dưới 18 tuổi. Chúng tôi không cố ý thu thập thông tin từ trẻ em.</p>
+
+  <h2 data-i18n="s8_h">8. Thay đổi chính sách</h2>
+  <p data-i18n="s8_p">Chúng tôi có thể cập nhật Chính sách bảo mật theo thời gian. Phiên bản mới sẽ được đăng trên trang này. Việc tiếp tục sử dụng website sau khi cập nhật được coi là bạn chấp nhận chính sách mới.</p>
+
+  <h2 data-i18n="s9_h">9. Liên hệ</h2>
+  <p data-i18n="s9_p">Mọi câu hỏi về quyền riêng tư hoặc xử lý dữ liệu cá nhân, vui lòng liên hệ Paris Phương qua form trên trang chủ.</p>
+</main>
+
+<footer class="legal-footer">
+  <a href="terms.html" data-i18n="link_terms">Điều khoản dịch vụ</a>
+  ·
+  <a href="index.html" data-i18n="back_home">Về trang chủ</a>
+</footer>
+
+<script>
+const I18N_EN = {
+  back_home: '← Back to home',
+  title: 'Privacy Policy',
+  updated: 'Last updated: May 31, 2026',
+  intro: 'Paris Phuong respects your privacy. This policy describes how we collect, use, store, and protect personal information when you visit our website or register for consultation.',
+  s1_h: '1. Information we collect',
+  s1_p: 'We may collect the following when you submit a form or contact us:',
+  s1_l1: 'Full name, phone number, email',
+  s1_l2: 'Financial information you voluntarily provide (income, goals, insurance needs)',
+  s1_l3: 'Technical data: IP address, browser type, visit time (via cookies or analytics)',
+  s2_h: '2. How we use information',
+  s2_p: 'Information is used to:',
+  s2_l1: 'Contact and advise you as requested',
+  s2_l2: 'Personalize advisory content to your needs',
+  s2_l3: 'Improve website experience and service quality',
+  s2_l4: 'Comply with legal obligations when required by authorities',
+  s3_h: '3. Sharing information',
+  s3_p: 'We do not sell or rent your personal information. Data is shared only when: (a) with insurance/financial partners as needed to process applications with your consent; (b) with technical service providers (hosting, email) under confidentiality obligations; (c) when required by law.',
+  s4_h: '4. Storage and security',
+  s4_p: 'Data is retained as long as needed for advisory purposes and legal compliance. We apply reasonable measures (HTTPS encryption, limited internal access) to protect against unauthorized access, loss, or misuse.',
+  s5_h: '5. Cookies and analytics',
+  s5_p: 'This site may use cookies and analytics tools (e.g. Google Analytics) to understand user interaction. You may disable cookies in your browser settings; some features may be affected.',
+  s6_h: '6. Your rights',
+  s6_p: 'You may request access, correction, or deletion of personal data you provided, and withdraw consent to receive advisory contact. Please reach us via the form or phone on the home page.',
+  s7_h: '7. Children',
+  s7_p: 'Services are not directed at persons under 18. We do not knowingly collect information from children.',
+  s8_h: '8. Policy changes',
+  s8_p: 'We may update this Privacy Policy from time to time. The new version will be posted on this page. Continued use after updates constitutes acceptance.',
+  s9_h: '9. Contact',
+  s9_p: 'For privacy or personal data questions, please contact Paris Phuong via the form on the home page.',
+  link_terms: 'Terms of Service'
+};
+
+const VI = {};
+document.querySelectorAll('[data-i18n]').forEach(el => {
+  VI[el.getAttribute('data-i18n')] = el.textContent;
+});
+
+function applyLang(lang) {
+  const dict = lang === 'en' ? I18N_EN : VI;
+  document.documentElement.lang = lang === 'en' ? 'en' : 'vi';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.getElementById('langBtn').textContent = lang === 'en' ? 'VI' : 'EN';
+  document.title = (lang === 'en' ? 'Privacy Policy' : 'Chính sách bảo mật') + ' — Paris Phuong';
+}
+
+let lang = localStorage.getItem('pp_lang') || 'vi';
+applyLang(lang);
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'vi' ? 'en' : 'vi';
+  localStorage.setItem('pp_lang', lang);
+  applyLang(lang);
+});
+</script>
+</body>
+</html>
