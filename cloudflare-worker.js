@@ -43,12 +43,17 @@ export default {
     }
 
     // ── Validate dữ liệu đầu vào ──
-    const { ho_ten, sdt, thu_nhap } = body;
-    if (!sdt || !/^[0-9+\s\-]{8,15}$/.test(sdt.replace(/\s/g, ''))) {
-      return corsResponse(JSON.stringify({ ok: false, error: 'Invalid phone' }), 422, env);
-    }
-    if (ho_ten && ho_ten.length > 100) {
-      return corsResponse(JSON.stringify({ ok: false, error: 'Name too long' }), 422, env);
+    const { ho_ten, sdt, thu_nhap, email, form } = body;
+    const isBooking = form === 'calendly_booked';
+    if (!isBooking) {
+      if (!sdt || !/^[0-9+\s\-()]{8,20}$/.test(String(sdt).replace(/\s/g, ''))) {
+        return corsResponse(JSON.stringify({ ok: false, error: 'Invalid phone' }), 422, env);
+      }
+      if (ho_ten && ho_ten.length > 100) {
+        return corsResponse(JSON.stringify({ ok: false, error: 'Name too long' }), 422, env);
+      }
+    } else if (!email && !sdt) {
+      return corsResponse(JSON.stringify({ ok: false, error: 'Missing identifier' }), 422, env);
     }
 
     // ── Rate limiting đơn giản bằng Cloudflare KV (nếu có) ──
@@ -72,9 +77,13 @@ export default {
     const payload = {
       ho_ten:       sanitize(body.ho_ten, 100),
       sdt:          sanitize(body.sdt, 20),
+      email:        sanitize(body.email, 120),
       thu_nhap:     sanitize(body.thu_nhap, 50),
       nhu_cau:      sanitize(body.nhu_cau, 100),
-      form:         sanitize(body.form, 20),
+      lich_hen:     sanitize(body.lich_hen, 80),
+      event_uri:    sanitize(body.event_uri, 200),
+      invitee_uri:  sanitize(body.invitee_uri, 200),
+      form:         sanitize(body.form, 30),
       utm_source:   sanitize(body.utm_source, 50),
       utm_medium:   sanitize(body.utm_medium, 50),
       utm_campaign: sanitize(body.utm_campaign, 100),

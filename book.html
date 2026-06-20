@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đặt lịch tư vấn — Paris Phương</title>
+<meta name="description" content="Chọn khung giờ tư vấn 60 phút miễn phí cùng Paris Phương — đại lý tài chính bảo hiểm cho gia đình Việt tại Mỹ.">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+
+<style>
+:root {
+  --paper:   #f7f4ef;
+  --white:   #ffffff;
+  --ink:     #141210;
+  --ink2:    #3a3530;
+  --muted:   #7a726a;
+  --rule:    #ddd8d0;
+  --teal:    #0e5c6b;
+  --teal2:   #1a8a7a;
+  --teal-bg: #eaf5f3;
+  --g-primary: linear-gradient(135deg, #0e5c6b 0%, #1a8a7a 55%, #2ab5a0 100%);
+  --g-dark:    linear-gradient(150deg, #141210 0%, #0e3d4a 60%, #0e5c6b 100%);
+  --g-text:    linear-gradient(120deg, #0a4552 0%, #0e5c6b 30%, #1a8a7a 68%, #2ab5a0 100%);
+  --g-text-on-dark: linear-gradient(120deg, #e8faf7 0%, #8ce8d8 38%, #4ecdb5 72%, #2ab5a0 100%);
+  --on-dark-label: #6ee7d8;
+  --on-dark-body: rgba(255,255,255,0.9);
+  --on-dark-sub: rgba(255,255,255,0.68);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px; line-height: 1.65;
+  color: var(--ink2); background: var(--paper);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAV (đồng bộ trang chủ) ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(247,244,239,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  height: 60px;
+  display: flex; align-items: center;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 32px;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700;
+  color: var(--ink); letter-spacing: -0.01em;
+}
+.nav-brand em { font-style: italic; color: var(--teal); }
+
+#langToggle {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  display: flex; align-items: center; gap: 6px;
+  height: 44px; padding: 0 16px; border-radius: 100px;
+  border: 1.5px solid var(--teal); background: var(--white);
+  color: var(--teal); font-family: 'Instrument Sans', sans-serif;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+  cursor: pointer; box-shadow: 0 4px 20px rgba(14, 92, 107, 0.18);
+  transition: all .18s;
+}
+#langToggle:hover {
+  background: var(--teal); color: var(--white);
+  box-shadow: 0 6px 28px rgba(14, 92, 107, 0.28);
+}
+#langToggle svg { flex-shrink: 0; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ── HERO (gọn — không chặn hành động chính) ── */
+.book-hero {
+  background: var(--g-dark);
+  padding: 76px 16px 20px;
+  text-align: center;
+}
+.book-hero .eyebrow {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--on-dark-label); margin-bottom: 8px;
+}
+.book-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 700; line-height: 1.2;
+  color: var(--white); margin-bottom: 6px;
+}
+.book-hero h1 em {
+  font-style: italic;
+  background: var(--g-text-on-dark);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.book-hero .hero-sub {
+  max-width: min(96vw, 520px); margin: 0 auto;
+  color: var(--on-dark-sub);
+  font-size: 13px;
+  line-height: 1.45;
+  padding: 0 8px;
+}
+.book-welcome {
+  display: inline-block; margin-top: 10px;
+  max-width: min(96vw, 420px);
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: var(--on-dark-body); font-size: 14px;
+}
+.book-welcome strong { color: #fff; }
+
+/* ── MAIN — lịch là trung tâm ── */
+.book-main {
+  max-width: 1100px; margin: 0 auto;
+  padding: 16px 20px 88px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (min-width: 861px) {
+  .book-main {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px 20px 88px;
+  }
+  .book-side {
+    position: sticky;
+    top: 72px;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+  }
+}
+
+/* ── CALENDLY ── */
+#book-calendly {
+  scroll-margin-top: 68px;
+}
+.book-calendly-wrap {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  overflow: visible;
+  box-shadow: 0 8px 32px rgba(14,92,107,0.08);
+}
+.book-calendly-wrap.is-focus {
+  box-shadow: 0 12px 40px rgba(14,92,107,0.14);
+  border-color: rgba(14, 92, 107, 0.22);
+}
+.book-side {
+  display: flex; flex-direction: column; gap: 20px;
+}
+.book-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  padding: 24px;
+}
+.book-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; color: var(--ink);
+  margin-bottom: 16px;
+}
+.book-steps { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.book-steps li {
+  display: flex; gap: 12px; align-items: flex-start;
+  font-size: 14px; color: var(--ink2);
+}
+.step-num {
+  flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--teal-bg); color: var(--teal);
+  font-size: 12px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+}
+.book-checks { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.book-checks li {
+  font-size: 14px; color: var(--ink2);
+  padding-left: 22px; position: relative;
+}
+.book-checks li::before {
+  content: '✓'; position: absolute; left: 0;
+  color: var(--teal2); font-weight: 600;
+}
+.book-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 8px;
+  background: var(--teal-bg); color: var(--teal);
+  font-size: 13px; font-weight: 500; margin-bottom: 16px;
+}
+.book-note {
+  font-size: 12px; color: var(--muted); line-height: 1.55;
+  margin-top: 14px; padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.book-calendly-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(180deg, #fafcfb 0%, var(--white) 100%);
+}
+.book-calendly-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem; color: var(--ink);
+}
+.book-calendly-head p {
+  font-size: 13px; color: var(--muted); margin-top: 4px;
+}
+#calendly-embed {
+  min-width: 0;
+  width: 100%;
+  min-height: 680px;
+  height: 680px;
+  overflow: hidden;
+}
+#calendly-embed[hidden] { display: none !important; }
+#calendly-embed .calendly-inline-widget {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: inherit;
+  height: inherit;
+  overflow: visible !important;
+}
+#calendly-embed iframe {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: inherit;
+  height: inherit;
+  border: 0;
+  display: block;
+}
+#calendly-placeholder {
+  min-height: 280px;
+  display: none;
+  flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 48px 28px;
+  gap: 16px;
+}
+#calendly-placeholder:not([hidden]) { display: flex; }
+#calendly-placeholder .ph-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--teal-bg); color: var(--teal);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+#calendly-placeholder h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; color: var(--ink);
+}
+#calendly-placeholder p {
+  max-width: 360px; font-size: 14px; color: var(--muted);
+}
+
+/* ── SUCCESS (sau khi đặt lịch Calendly xong) ── */
+.book-success {
+  max-width: 520px; margin: 0 auto;
+  padding: 100px 24px 120px;
+  text-align: center;
+  min-height: calc(100vh - 60px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.book-success[hidden] { display: none; }
+.book-success .success-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--teal-bg);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+}
+.book-success h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  color: var(--ink); margin-bottom: 10px;
+}
+.book-success p {
+  font-size: 15px; color: var(--muted); line-height: 1.65;
+}
+.book-success .success-redirect {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--teal);
+  font-weight: 500;
+}
+body.is-booked .book-hero,
+body.is-booked .book-main,
+body.is-booked footer { display: none; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center; padding: 32px 24px 40px;
+  border-top: 1px solid var(--rule);
+  background: var(--white);
+}
+.footer-copy {
+  font-size: 12px; color: var(--muted); line-height: 1.6;
+}
+.footer-links {
+  margin-top: 10px; font-size: 12px; color: var(--muted);
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+}
+.footer-links a { color: var(--teal); text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+
+@media (max-width: 860px) {
+  .book-main { padding: 12px 16px 96px; gap: 16px; }
+  .book-side { order: 2; }
+}
+@media (max-width: 600px) {
+  .book-hero { padding: 68px 12px 14px; }
+  .book-hero h1 { font-size: 1.3rem; }
+  .book-hero .hero-sub { font-size: 12px; }
+  .book-card { padding: 18px 16px; border-radius: 12px; }
+  .book-calendly-wrap { border-radius: 12px; }
+  .book-calendly-head { padding: 14px 16px; }
+  .book-badge { font-size: 12px; padding: 7px 12px; }
+  .book-main { padding: 20px 16px 96px; gap: 16px; }
+  footer { padding: 24px 16px 32px; }
+}
+@media (max-width: 480px) {
+  .nav-inner { padding: 0 20px; }
+  .book-hero { padding: 88px 12px 32px; }
+  .book-hero .hero-sub { font-size: 13px; padding: 0 8px; }
+  .book-success { padding: 88px 20px 110px; }
+  #langToggle { bottom: 16px; right: 16px; height: 40px; padding: 0 14px; font-size: 12px; }
+}
+@media (max-width: 360px) {
+  .book-hero h1 { font-size: 1.45rem; }
+  .book-steps li { font-size: 13px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-brand">Paris <em>Phương</em></span>
+  </div>
+</nav>
+
+<button type="button" id="langToggle" aria-label="Switch language" title="Switch language">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+  <span id="langToggleLabel">EN</span>
+</button>
+
+<section class="book-hero">
+  <p class="eyebrow" data-i18n="hero_eyebrow">Bước 2 — Chọn giờ hẹn</p>
+  <h1 data-i18n-html="hero_h1">Đặt lịch <em>tư vấn 60 phút</em></h1>
+  <p class="hero-sub" data-i18n="hero_p">Chọn giờ phù hợp bên dưới ↓</p>
+  <p class="book-welcome" id="welcomeLine" hidden></p>
+</section>
+
+<main class="book-main">
+  <div class="book-calendly-wrap" id="book-calendly">
+    <div class="book-calendly-head">
+      <h2 data-i18n="cal_h">Chọn thời gian</h2>
+      <p data-i18n="cal_p">Thông tin đã điền sẵn — chọn giờ rồi bấm xác nhận</p>
+    </div>
+    <div id="calendly-embed"></div>
+    <div id="calendly-placeholder" hidden>
+      <div class="ph-icon">📅</div>
+      <h3 data-i18n="ph_h">Lịch đang được cấu hình</h3>
+      <p data-i18n="ph_p">Lịch Calendly đang được thiết lập. Paris Phương sẽ liên hệ để xác nhận giờ hẹn với bạn.</p>
+    </div>
+  </div>
+
+  <aside class="book-side">
+    <div class="book-card">
+      <span class="book-badge" data-i18n="badge">✦ Miễn phí · 60 phút · Online hoặc gọi</span>
+      <h2 data-i18n="steps_h">Quy trình đặt lịch</h2>
+      <ol class="book-steps">
+        <li>
+          <span class="step-num">1</span>
+          <span data-i18n="step1">Chọn ngày và giờ trên lịch</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span data-i18n="step2">Thông tin đã điền sẵn — chỉ chọn giờ và xác nhận</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span data-i18n="step3">Gặp Paris Phương 1–1, minh họa kế hoạch Smart Saving</span>
+        </li>
+      </ol>
+    </div>
+    <div class="book-card">
+      <h2 data-i18n="prep_h">Chuẩn bị cho buổi tư vấn</h2>
+      <ul class="book-checks">
+        <li data-i18n="prep1">Mục tiêu tài chính (hưu trí, tiết kiệm học, bảo vệ gia đình…)</li>
+        <li data-i18n="prep2">Thu nhập gia đình ước tính (USD/năm)</li>
+        <li data-i18n="prep3">Câu hỏi về 401(k), IUL hoặc bảo hiểm hiện tại</li>
+      </ul>
+      <p class="book-note" data-i18n="prep_note">Thông tin bạn đã điền trên form sẽ được Paris Phương xem trước buổi gặp.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="book-success" id="bookSuccess" hidden>
+  <div class="success-icon">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0e5c6b" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  </div>
+  <h2 data-i18n="success_title">Đã đặt lịch thành công!</h2>
+  <p data-i18n="success_text">Kiểm tra email để xác nhận giờ hẹn. Paris Phương rất mong được gặp bạn trong buổi tư vấn 60 phút.</p>
+  <p class="success-redirect" id="successRedirect" data-i18n="success_redirect">Tự động về trang chủ sau 5 giây…</p>
+</section>
+
+<footer>
+  <p class="footer-copy" data-i18n="footer_copy">© 2026 Paris Phương · Đại lý Tài chính Bảo hiểm</p>
+  <div class="footer-links">
+    <a href="terms.html" data-i18n="link_terms">Điều khoản dịch vụ</a>
+    <span>·</span>
+    <a href="privacy.html" data-i18n="link_privacy">Chính sách bảo mật</a>
+  </div>
+</footer>
+
+<script>
+/* ══ CẤU HÌNH CALENDLY ══
+   Paris vào event → Invitee questions:
+   - GIỮ Name + Email (mặc định)
+   - XÓA câu "Please share anything..." (form + Sheet đã có đủ)
+   - Tắt "Add guests" nếu được
+   Webhook invitee.created → Google Apps Script (ghi lich_hen)
+*/
+const CALENDLY_EVENT_URL = 'https://calendly.com/parisphuong6886/30min?hide_event_type_details=1';
+/* Cùng URL với index.html — Google Apps Script hoặc Cloudflare Worker */
+const SCRIPT_URL = 'https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_URL_HERE/exec';
+
+const I18N_EN = {
+  hero_eyebrow: 'Step 2 — Pick a time',
+  hero_h1: 'Book your <em>60-minute session</em>',
+  hero_p: 'Pick a time below ↓',
+  welcome: 'Hello, <strong>{name}</strong>! Pick a time below.',
+  badge: '✦ Free · 60 min · Online or phone',
+  steps_h: 'How booking works',
+  step1: 'Pick a date and time on the calendar',
+  step2: 'Your details are pre-filled — just pick a time and confirm',
+  step3: 'Meet Paris Phuong 1-on-1 for a Smart Saving illustration',
+  prep_h: 'Come prepared',
+  prep1: 'Financial goals (retirement, college savings, family protection…)',
+  prep2: 'Estimated household income (USD/year)',
+  prep3: 'Questions about 401(k), IUL, or current insurance',
+  prep_note: 'Info from the form will be reviewed before your session.',
+  cal_h: 'Select a time',
+  cal_p: 'Your details are pre-filled — pick a time and confirm',
+  ph_h: 'Calendar being set up',
+  ph_p: 'The Calendly calendar is being set up. Paris Phuong will contact you to confirm your appointment.',
+  success_title: 'Booking confirmed!',
+  success_text: 'Check your email to confirm the time. Paris Phuong looks forward to your 60-minute session.',
+  success_redirect: 'Returning to home in 5 seconds…',
+  footer_copy: '© 2026 Paris Phuong · Insurance Advisor',
+  link_terms: 'Terms of Service',
+  link_privacy: 'Privacy Policy'
+};
+
+const VI = {};
+document.querySelectorAll('[data-i18n]').forEach(el => {
+  VI[el.getAttribute('data-i18n')] = el.textContent;
+});
+document.querySelectorAll('[data-i18n-html]').forEach(el => {
+  VI[el.getAttribute('data-i18n-html')] = el.innerHTML;
+});
+
+function applyLang(lang) {
+  const dict = lang === 'en' ? I18N_EN : VI;
+  document.documentElement.lang = lang === 'en' ? 'en' : 'vi';
+  document.title = lang === 'en'
+    ? 'Book a consultation — Paris Phuong'
+    : 'Đặt lịch tư vấn — Paris Phương';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.getAttribute('data-i18n');
+    if (dict[k]) el.textContent = dict[k];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => {
+    const k = el.getAttribute('data-i18n-html');
+    if (dict[k]) el.innerHTML = dict[k];
+  });
+  document.getElementById('langToggleLabel').textContent = lang === 'vi' ? 'EN' : 'VI';
+  document.getElementById('langToggle').setAttribute('aria-label', lang === 'vi' ? 'Switch to English' : 'Chuyển sang Tiếng Việt');
+  updateWelcome(lang);
+}
+
+let currentLang = localStorage.getItem('pp_lang') || 'vi';
+applyLang(currentLang);
+document.getElementById('langToggle').addEventListener('click', () => {
+  currentLang = currentLang === 'vi' ? 'en' : 'vi';
+  localStorage.setItem('pp_lang', currentLang);
+  applyLang(currentLang);
+});
+
+function qp(name) {
+  return new URLSearchParams(location.search).get(name) || '';
+}
+
+function getBookingData() {
+  const data = {
+    name: qp('name') || qp('ho_ten') || '',
+    email: qp('email') || '',
+    phone: qp('phone') || qp('sdt') || '',
+    income: qp('income') || qp('thu_nhap') || '',
+    need: qp('need') || qp('nhu_cau') || ''
+  };
+  try {
+    const raw = sessionStorage.getItem('pp_booking') || localStorage.getItem('pp_booking');
+    if (raw) {
+      const saved = JSON.parse(raw);
+      data.name = data.name || saved.name || '';
+      data.email = data.email || saved.email || '';
+      data.phone = data.phone || saved.phone || '';
+      data.income = data.income || saved.income || '';
+      data.need = data.need || saved.need || '';
+    }
+  } catch (_) {}
+  return data;
+}
+
+function buildPrefillNotes(data, lang) {
+  const parts = [];
+  if (data.phone) parts.push((lang === 'en' ? 'Phone: ' : 'SĐT: ') + data.phone);
+  if (data.income) parts.push((lang === 'en' ? 'Income: ' : 'Thu nhập: ') + data.income);
+  if (data.need) parts.push((lang === 'en' ? 'Need: ' : 'Nhu cầu: ') + data.need);
+  return parts.join(' | ');
+}
+
+function buildPrefill() {
+  const data = getBookingData();
+  const lang = localStorage.getItem('pp_lang') || 'vi';
+  const prefill = {};
+  if (data.name) prefill.name = data.name;
+  if (data.email) prefill.email = data.email;
+  const notes = buildPrefillNotes(data, lang);
+  if (notes) prefill.customAnswers = { a1: notes };
+  return prefill;
+}
+
+function calendlyEmbedUrl() {
+  const base = CALENDLY_EVENT_URL.split('?')[0];
+  const data = getBookingData();
+  const lang = localStorage.getItem('pp_lang') || 'vi';
+  const params = new URLSearchParams();
+  params.set('hide_event_type_details', '1');
+  params.set('hide_gdpr_banner', '1');
+  if (data.name) params.set('name', data.name);
+  if (data.email) params.set('email', data.email);
+  const notes = buildPrefillNotes(data, lang);
+  if (notes) params.set('a1', notes);
+  return base + '?' + params.toString();
+}
+
+function getDisplayName() {
+  return qp('name') || qp('ho_ten') || (() => {
+    try { return JSON.parse(sessionStorage.getItem('pp_booking') || '{}').name || ''; } catch (_) { return ''; }
+  })();
+}
+
+function updateWelcome(lang) {
+  const name = getDisplayName();
+  const el = document.getElementById('welcomeLine');
+  if (!name) { el.hidden = true; return; }
+  const tpl = lang === 'en' ? I18N_EN.welcome : 'Xin chào, <strong>{name}</strong>! Chọn giờ phù hợp bên dưới.';
+  el.innerHTML = tpl.replace('{name}', name.replace(/</g, '&lt;'));
+  el.hidden = false;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+const SCROLL_OFFSET = 64;
+
+function scrollToCalendly(smooth) {
+  if (document.body.classList.contains('is-booked')) return;
+  const el = document.getElementById('book-calendly');
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - SCROLL_OFFSET;
+  const behavior = smooth === false || prefersReducedMotion() ? 'auto' : 'smooth';
+  window.scrollTo({ top: Math.max(0, top), behavior });
+  el.classList.add('is-focus');
+  setTimeout(() => el.classList.remove('is-focus'), 2400);
+}
+
+function bootCalendlyScroll() {
+  if (document.body.classList.contains('is-booked')) return;
+  // Nhảy ngay — không chờ user lướt
+  scrollToCalendly(false);
+  // Sau khi widget render, căn lại vị trí (tránh lệch chiều cao)
+  requestAnimationFrame(() => scrollToCalendly(false));
+  setTimeout(() => scrollToCalendly(true), 400);
+  setTimeout(() => scrollToCalendly(false), 1200);
+}
+
+if (location.hash === '#lich' || location.hash === '#calendly') {
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
+function calendlyReady() {
+  return CALENDLY_EVENT_URL && !CALENDLY_EVENT_URL.includes('PASTE_YOUR');
+}
+
+function initCalendly() {
+  const embed = document.getElementById('calendly-embed');
+  const placeholder = document.getElementById('calendly-placeholder');
+  if (!calendlyReady()) {
+    embed.hidden = true;
+    placeholder.hidden = false;
+    return;
+  }
+  placeholder.hidden = true;
+  embed.hidden = false;
+  const prefill = buildPrefill();
+  function mount() {
+    placeholder.hidden = true;
+    embed.hidden = false;
+    Calendly.initInlineWidget({
+      url: calendlyEmbedUrl(),
+      parentElement: embed,
+      prefill: prefill
+    });
+    setTimeout(() => scrollToCalendly(false), 500);
+    if (typeof gtag !== 'undefined') gtag('event', 'calendly_view', { event_category: 'booking' });
+  }
+  if (window.Calendly) {
+    mount();
+  } else {
+    const s = document.createElement('script');
+    s.src = 'https://assets.calendly.com/assets/external/widget.js';
+    s.async = true;
+    s.onload = mount;
+    document.head.appendChild(s);
+  }
+}
+
+function showBookingSuccess(calendlyPayload) {
+  confirmBookingToSheet(calendlyPayload);
+  document.body.classList.add('is-booked');
+  document.getElementById('bookSuccess').hidden = false;
+  try { sessionStorage.setItem('pp_booked', '1'); } catch (_) {}
+  if (typeof gtag !== 'undefined') gtag('event', 'calendly_scheduled', { event_category: 'booking' });
+  history.replaceState(null, '', 'book.html?booked=1');
+  scheduleHomeRedirect();
+}
+
+let homeRedirectTimer = null;
+
+function scheduleHomeRedirect() {
+  if (homeRedirectTimer) return;
+  const el = document.getElementById('successRedirect');
+  const lang = localStorage.getItem('pp_lang') || 'vi';
+  let sec = 5;
+  const tpl = lang === 'en'
+    ? 'Returning to home in {s}s…'
+    : 'Tự động về trang chủ sau {s} giây…';
+  const render = () => {
+    if (el) el.textContent = tpl.replace('{s}', String(sec));
+  };
+  render();
+  const tick = () => {
+    sec -= 1;
+    if (sec <= 0) {
+      try {
+        sessionStorage.removeItem('pp_booked');
+        sessionStorage.removeItem('pp_booking');
+      } catch (_) {}
+      window.location.href = 'index.html';
+      return;
+    }
+    render();
+    homeRedirectTimer = setTimeout(tick, 1000);
+  };
+  homeRedirectTimer = setTimeout(tick, 1000);
+}
+
+function confirmBookingToSheet(calendlyPayload) {
+  if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_YOUR')) return;
+  let saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem('pp_booking') || '{}'); } catch (_) {}
+  const body = {
+    form: 'calendly_booked',
+    email: saved.email || qp('email') || '',
+    ho_ten: saved.name || qp('name') || '',
+    sdt: saved.phone || qp('phone') || '',
+    thu_nhap: saved.income || qp('income') || '',
+    nhu_cau: saved.need || qp('need') || '',
+    event_uri: calendlyPayload?.event?.uri || '',
+    invitee_uri: calendlyPayload?.invitee?.uri || '',
+    lang: localStorage.getItem('pp_lang') || 'vi'
+  };
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  }).catch(() => {});
+}
+
+function resizeCalendly(h) {
+  const height = Math.ceil(Number(h) || 0);
+  if (height < 320) return;
+  const px = (height + 8) + 'px';
+  const embed = document.getElementById('calendly-embed');
+  if (!embed) return;
+  embed.style.height = px;
+  embed.style.minHeight = px;
+  embed.querySelectorAll('.calendly-inline-widget, iframe').forEach(el => {
+    el.style.height = px;
+    el.style.minHeight = px;
+  });
+}
+
+window.addEventListener('message', (e) => {
+  if (e.origin !== 'https://calendly.com') return;
+  if (e.data.event === 'calendly.page_height') {
+    resizeCalendly(e.data.payload?.height);
+  }
+  if (e.data.event === 'calendly.event_scheduled') showBookingSuccess(e.data.payload);
+});
+
+if (qp('booked') === '1') showBookingSuccess();
+else {
+  try { if (sessionStorage.getItem('pp_booked') === '1') showBookingSuccess(); } catch (_) {}
+  if (!document.body.classList.contains('is-booked')) bootCalendlyScroll();
+}
+
+initCalendly();
+</script>
+
+</body>
+</html>
