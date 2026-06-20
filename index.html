@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title data-i18n="meta_title">Paris Phương — Đại lý Tài chính Bảo hiểm</title>
-<meta name="description" content="Smart Saving cho gia đình Việt tại Mỹ — bảo hiểm, hưu trí, tiết kiệm học. Tư vấn miễn phí bằng tiếng Việt cùng Paris Phương." data-i18n-content="meta_desc">
+<title data-i18n="meta_title">Paris Phương — Life Insurance Advisor</title>
+<meta name="description" content="Paris Phương — Life Insurance Advisor giúp gia đình Việt tại Mỹ xây dựng Smart Savings, hưu trí sớm và tài chính lành mạnh. Tư vấn miễn phí, minh bạch, song ngữ." data-i18n-content="meta_desc">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
@@ -354,7 +354,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
-#hero, #about, #benefits, #fit, #iul-calc, #deliver, #testimonials, #process, #cta-form, #faq { scroll-margin-top: 72px; }
+#hero, #about, #benefits, #why, #fit, #iul-calc, #deliver, #testimonials, #process, #cta-form, #faq { scroll-margin-top: 72px; }
 
 body {
   font-family: 'Instrument Sans', sans-serif;
@@ -610,6 +610,26 @@ nav {
 .pain-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--rule); line-height: 1; margin-bottom: 20px; }
 .pain-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: var(--ink); }
 .pain-body { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.pain-quote { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; font-weight: 700; color: var(--ink); line-height: 1.45; margin-bottom: 12px; }
+.pain-footer { max-width: 720px; margin-top: 48px; font-size: 15px; color: var(--ink2); line-height: 1.85; }
+
+/* ── WHY TRUST ── */
+#why { background: var(--white); border-top: 1px solid var(--rule); }
+.why-header { max-width: 640px; margin-bottom: 40px; }
+.why-list { border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; background: var(--paper); }
+.why-item {
+  display: grid; grid-template-columns: 56px 1fr; gap: 20px;
+  padding: 24px 28px; background: var(--white);
+  border-bottom: 1px solid var(--rule); align-items: start;
+}
+.why-item:last-child { border-bottom: none; }
+.why-num {
+  font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700;
+  color: var(--teal); line-height: 1;
+}
+.why-item h3 { font-family: 'Instrument Sans', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
+.why-item p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+.fit-note { margin-top: 24px; font-size: 14px; color: var(--muted); font-style: italic; line-height: 1.7; }
 
 /* ── SOLUTION ── */
 #solution { background: var(--g-dark); color: var(--white); }
@@ -1023,6 +1043,8 @@ footer { background: #0a0908; padding: 24px 32px 28px; text-align: center; font-
   .sol-grid { grid-template-columns: 1fr; }
   .compare-wrap { margin: 0 -4px; }
   .ben-grid { grid-template-columns: 1fr 1fr; }
+  .ben-grid[style*="repeat(3"] { grid-template-columns: 1fr !important; }
+  .why-item { grid-template-columns: 40px 1fr; gap: 14px; padding: 20px 18px; }
   .deliver-grid { grid-template-columns: 1fr; }
   .process-steps { grid-template-columns: 1fr; gap: 28px; }
   .fit-grid { grid-template-columns: 1fr; }
@@ -1208,7 +1230,7 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
         <a href="#testimonials" class="nav-link" data-i18n="nav_testimonials">Khách hàng</a>
         <a href="#faq" class="nav-link">FAQ</a>
       </div>
-      <a href="#cta-form" class="nav-cta" data-i18n="nav_cta">Đặt lịch tư vấn</a>
+      <a href="#cta-form" class="nav-cta" data-i18n="nav_cta">Nhắn cho Paris — đặt lịch miễn phí</a>
       <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
@@ -1224,12 +1246,12 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
     <div class="hero-issue">
       <span class="issue-line"></span>
       <div>
-        <div class="hero-kicker" data-i18n="hero_kicker">Đại lý tài chính – Bảo hiểm</div>
-        <div class="hero-services" data-i18n="hero_services">Chương trình hưu trí · Bảo hiểm · Tiết kiệm tiền học · Smart Saving · IUL</div>
+        <div class="hero-kicker" data-i18n="hero_kicker">Mình là Paris — Life Insurance Advisor</div>
+        <div class="hero-services" data-i18n="hero_services">Founder, The Next Việt · Smart Savings · Hưu trí sớm</div>
       </div>
     </div>
-    <h1 data-i18n-html="hero_h1">Kiếm được tiền,<br>nhưng <em>không&nbsp;giữ</em><br>được tiền</h1>
-    <p class="hero-deck" data-i18n="hero_deck">Sở hữu hệ thống thông minh giúp tiền tự sinh sôi — ổn định, không phức tạp. Giải thích hoàn toàn bằng tiếng Việt.</p>
+    <h1 data-i18n-html="hero_h1">Giúp gia đình Việt <em>không mất tiền oan</em> và xây dựng tương lai an toàn trên đất Mỹ</h1>
+    <p class="hero-deck" data-i18n="hero_deck">Mình là một người mẹ Việt trên đất Mỹ, tư duy hiện đại và thực tế. Mình giúp gia đình bạn xây dựng tổ ấm vững vàng và tài chính lành mạnh qua Smart Savings và hưu trí sớm — giải thích rõ ràng, không jargon.</p>
     <div class="hero-trust">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
       <span data-i18n="hero_trust">Được tin dùng bởi 200+ gia đình người Việt tại Mỹ</span>
@@ -1242,7 +1264,7 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
       </div>
       <div>
         <div class="byline-name">Paris Phương</div>
-        <div class="byline-title" data-i18n="byline_title">7 năm · MDRT · Đại lý bảo hiểm độc lập</div>
+        <div class="byline-title" data-i18n="byline_title">Life Insurance Advisor · Founder, The Next Việt · 7 năm · MDRT</div>
       </div>
     </div>
 
@@ -1313,7 +1335,7 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
           </div>
           <p class="form-consent" data-i18n-html="form_consent">Bằng việc gửi form, bạn đồng ý với<br><a href="terms.html" target="_blank">Điều khoản dịch vụ</a> và <a href="privacy.html" target="_blank">Chính sách bảo mật</a>.</p>
           <button type="submit" class="btn-submit" id="hBtn">
-            <span id="hTxt" data-i18n="btn_h_submit">Đặt lịch tư vấn</span>
+            <span id="hTxt" data-i18n="btn_h_submit">Nhắn cho Paris — đặt lịch miễn phí</span>
             <span class="btn-arr" id="hArr">→</span>
             <div class="spinner" id="hSpin"></div>
           </button>
@@ -1388,13 +1410,13 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
     <div class="intro-inner fade">
       <div class="intro-quote-wrap">
         <p class="intro-quote" data-i18n-html="intro_quote">
-          "Bạn không cần thêm cách kiếm tiền. Bạn cần một <em>hệ thống rõ ràng</em> để giữ lại tiền."
+          "Bạn muốn lo cho tương lai con cái — nhưng không muốn bị hù doạ, không muốn bị ép mua những thứ mình không hiểu."
           <cite>— Paris Phương</cite>
         </p>
       </div>
       <div class="intro-text">
-        <p class="drop-cap" data-i18n-html="intro_p1">Bạn quá bận rộn — và các kế hoạch tài chính khác chỉ làm bạn thêm rối. Smart Saving là hệ thống giúp bạn tích lũy dù cuộc sống vẫn bận như&nbsp;vậy.</p>
-        <p data-i18n="intro_p2">Nếu bạn đang đi làm, có thu nhập, mà tiền vẫn cứ vào rồi ra — vấn đề không phải bạn cố gắng chưa đủ. Vấn đề là bạn chưa có hệ thống rõ ràng để giữ lại tiền cho mình và cho tương lai.</p>
+        <p class="drop-cap" data-i18n-html="intro_p1">Là gia đình Việt thế hệ đầu tiên ở Mỹ, mọi thứ đều mới mẻ và dễ khiến chúng ta hoang mang. Bạn đi làm rất cực, cày cuốc chăm chỉ — nhưng trong lòng luôn canh cánh những nỗi lo.</p>
+        <p data-i18n="intro_p2">Mình ở đây để giúp bạn có một hướng đi rõ ràng, được thiết kế riêng cho hoàn cảnh gia đình Việt tại Mỹ — minh bạch, không áp lực, không thuật ngữ phức tạp.</p>
       </div>
     </div>
   </div>
@@ -1415,10 +1437,10 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
         </div>
       </div>
       <div class="about-text">
-        <p class="eyebrow" data-i18n="about_eyebrow">Về Paris Phương</p>
-        <h2 style="margin-top:12px" data-i18n-html="about_h2">Dạ, mình là <em>Paris</em></h2>
-        <p data-i18n="about_p1">Sứ mệnh của mình là giúp gia đình Việt không mất tiền trên đất Mỹ — chỉ vì đa số không có một hệ thống rõ ràng. Mình xây Smart Saving vì mẹ mình: không rành tiếng Anh, không hiểu hệ thống tài chính Mỹ, và rất dễ bị thiệt nếu không có ai set up ngay từ đầu.</p>
-        <p data-i18n="about_p2">Sau 7 năm đồng hành 200+ gia đình, Paris Phương không đọc script — mình lắng nghe bằng tiếng Việt, minh họa rõ ưu & nhược điểm, và chỉ đề xuất khi bạn thực sự hiểu và tự tin quyết định.</p>
+        <p class="eyebrow" data-i18n="about_eyebrow">Về mình</p>
+        <h2 style="margin-top:12px" data-i18n-html="about_h2">Hi, mình là <em>Paris</em> 👋</h2>
+        <p data-i18n="about_p1">Một người mẹ Việt trên đất Mỹ, mang tư tưởng mới mẻ và cực kỳ thực tế. Mình chọn con đường trở thành Life Insurance Advisor vì một niềm tin mãnh liệt: gia đình Việt ở Mỹ xứng đáng có một hướng đi tài chính rõ ràng.</p>
+        <p data-i18n="about_p2">Bạn không cần phải hoang mang, không cần sợ sai, và chắc chắn không phải “tự bơi” một mình giữa những thông tin hỗn loạn. Sau 7 năm đồng hành 200+ gia đình, mình lắng nghe bằng tiếng Việt, giải thích cặn kẽ, và chỉ đề xuất khi bạn thực sự hiểu và tự tin quyết định.</p>
         <div class="about-highlights">
           <div class="about-hl">
             <div class="about-hl-num">200+</div>
@@ -1445,30 +1467,31 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
   <div class="container">
     <div class="pain-header fade">
       <div>
-        <p class="eyebrow" data-i18n="pain_eyebrow">Những điều chưa ai nói thẳng</p>
-        <h2 style="margin-top:12px" data-i18n-html="pain_h2">Bạn không cần<br>thêm cách <em>kiếm tiền</em></h2>
+        <p class="eyebrow" data-i18n="pain_eyebrow">Nỗi đau thật sự</p>
+        <h2 style="margin-top:12px" data-i18n-html="pain_h2">Mình hiểu những gì<br>bạn đang <em>trải qua</em></h2>
       </div>
       <div class="pain-header-right" data-i18n="pain_right">
-        Bạn cần một hệ thống để giữ lại tiền. Hầu hết người Việt tại Mỹ kiếm $8k–$20k/tháng — chăm chỉ, tiết kiệm — nhưng vẫn không an tâm. Đây là ba lý do phổ biến nhất.
+        Là gia đình Việt thuộc thế hệ đầu tiên ở Mỹ, mọi thứ đều mới mẻ và dễ khiến chúng ta hoang mang. Bạn đi làm rất cực, cày cuốc chăm chỉ — nhưng trong lòng luôn canh cánh những nỗi lo dưới đây.
       </div>
     </div>
     <div class="pain-grid fade">
       <div class="pain-card">
         <div class="pain-num">01</div>
-        <div class="pain-title" data-i18n="pain1_t">Một biến cố có thể xóa sạch nhiều năm tích lũy</div>
-        <p class="pain-body" data-i18n="pain1_b">Chi phí điều trị ung thư tại Mỹ có thể lên đến $150,000–$300,000+. Không có quỹ bảo vệ, số tiền đó sẽ lấy từ đâu?</p>
+        <p class="pain-quote" data-i18n="pain1_t">"Tiền mồ hôi nước mắt để đâu cho an toàn?"</p>
+        <p class="pain-body" data-i18n="pain1_b">Kiếm được nhưng không biết giữ ở đâu — ngân hàng lãi thấp, stock thì sợ rủi ro, mà chưa có ai giải thích rõ bằng tiếng Việt.</p>
       </div>
       <div class="pain-card">
         <div class="pain-num">02</div>
-        <div class="pain-title" data-i18n="pain2_t">Trụ cột mất — cả gia đình chịu hậu quả</div>
-        <p class="pain-body" data-i18n="pain2_b">Tiền học của con, tiền trả góp, sinh hoạt phí — tất cả không dừng lại khi thu nhập dừng. Ai sẽ thay bạn gánh những thứ đó?</p>
+        <p class="pain-quote" data-i18n="pain2_t">"Lỡ đầu tư sai, chọn sai chỗ thì sao?"</p>
+        <p class="pain-body" data-i18n="pain2_b">Nghe nhiều lời khuyên trái chiều, sợ mất tiền oan vì không hiểu hết điều khoản hay cơ chế sản phẩm tài chính Mỹ.</p>
       </div>
       <div class="pain-card">
         <div class="pain-num">03</div>
-        <div class="pain-title" data-i18n="pain3_t">Stock lên xuống — tiền tiết kiệm không yên</div>
-        <p class="pain-body" data-i18n="pain3_b">Nhiều người kiếm $8k–$20k/tháng nhưng vẫn không có tài sản. Tiền trong stock lên xuống theo thị trường — trong khi bạn cần một hệ thống ổn định hơn.</p>
+        <p class="pain-quote" data-i18n="pain3_t">"Biết tin ai giữa chốn đất khách quê người?"</p>
+        <p class="pain-body" data-i18n="pain3_b">Muốn lo cho tương lai con cái nhưng không muốn bị hù doạ, bị ép mua — và cực kỳ ghét thuật ngữ tài chính phức tạp.</p>
       </div>
     </div>
+    <p class="pain-footer fade" data-i18n="pain_footer">Mình ở đây để giúp bạn có một hướng đi rõ ràng, được thiết kế riêng cho hoàn cảnh các gia đình Việt ở Mỹ.</p>
   </div>
 </section>
 
@@ -1512,33 +1535,75 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
 <section id="benefits" class="section">
   <div class="container">
     <div class="ben-header fade">
-      <p class="eyebrow" data-i18n="ben_eyebrow">Bạn nhận được gì</p>
-      <h2 style="margin-top:12px" data-i18n-html="ben_h2"><em>Smart Saving</em><br>giúp bạn điều gì?</h2>
+      <p class="eyebrow" data-i18n="ben_eyebrow">Giải pháp</p>
+      <h2 style="margin-top:12px" data-i18n-html="ben_h2">Làm việc với Paris,<br>bạn sẽ có <em>gì</em>?</h2>
+      <p style="margin-top:16px;color:var(--muted);font-size:15px;line-height:1.75;max-width:560px" data-i18n="ben_intro">Mình sẽ giúp bạn thiết lập một lộ trình tài chính rõ ràng — không hứa hẹn mơ hồ, chỉ những gì thực sự phù hợp với gia đình bạn.</p>
     </div>
-    <div class="ben-grid fade">
+    <div class="ben-grid fade" style="grid-template-columns:repeat(3,1fr)">
       <div class="ben-card">
         <div class="ben-num">01</div>
         <div class="ben-rule"></div>
-        <h3 class="ben-title" data-i18n="ben1_t">Tiết kiệm linh hoạt — dù cuộc sống vẫn bận</h3>
-        <p class="ben-body" data-i18n="ben1_b">Hệ thống tự vận hành mỗi tháng. Bạn tập trung kiếm tiền, không phải theo dõi market hay nhớ chuyển khoản.</p>
+        <h3 class="ben-title" data-i18n="ben1_t">Kế hoạch Smart Savings (Tiết kiệm thông minh)</h3>
+        <p class="ben-body" data-i18n="ben1_b">Để tiền của bạn bắt đầu làm việc ngược lại cho bạn — tích lũy đều đặn, có lớp bảo vệ, giải thích cặn kẽ trước khi quyết định.</p>
       </div>
       <div class="ben-card">
         <div class="ben-num">02</div>
         <div class="ben-rule"></div>
-        <h3 class="ben-title" data-i18n="ben2_t">An tâm về già — không phụ thuộc Social Security</h3>
-        <p class="ben-body" data-i18n="ben2_b">Tích lũy dài hạn song song với 401(k), tạo nguồn thu nhập miễn thuế khi về hưu — minh họa rõ trước khi bạn quyết định.</p>
+        <h3 class="ben-title" data-i18n="ben2_t">An tâm đi làm — không còn “cày hoài mà vẫn lo”</h3>
+        <p class="ben-body" data-i18n="ben2_b">Vừa làm việc, vừa tích luỹ đúng cách để nền tảng tài chính gia đình ngày càng vững chắc, không phụ thuộc vào may rủi thị trường.</p>
       </div>
       <div class="ben-card">
         <div class="ben-num">03</div>
         <div class="ben-rule"></div>
-        <h3 class="ben-title" data-i18n="ben3_t">Có sẵn khi cần — không đụng tiết kiệm khẩn cấp</h3>
-        <p class="ben-body" data-i18n="ben3_b">Bệnh hiểm nghèo, viện phí, biến cố — có quỹ bảo vệ riêng. Không phải bán nhà, vay mượn hay xóa sạch tài khoản ngân hàng.</p>
+        <h3 class="ben-title" data-i18n="ben3_t">Rõ ràng định hướng tương lai</h3>
+        <p class="ben-body" data-i18n="ben3_b">Bạn biết chính xác mình muốn đi về đâu — hưu trí, quỹ học con, an toàn gia đình — và lộ trình thực tế để đạt được điều đó.</p>
       </div>
-      <div class="ben-card">
-        <div class="ben-num">04</div>
-        <div class="ben-rule"></div>
-        <h3 class="ben-title" data-i18n="ben4_t">Ngủ ngon mỗi đêm — gia đình được lo</h3>
-        <p class="ben-body" data-i18n="ben4_b">Biết chính xác gia đình được bảo vệ bao nhiêu, tiền tích lũy đi đâu — giải thích hoàn toàn bằng tiếng Việt, không jargon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY TRUST -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="why-header fade">
+      <p class="eyebrow" data-i18n="why_eyebrow">Tại sao chọn mình</p>
+      <h2 style="margin-top:12px" data-i18n-html="why_h2">Bạn có thể tin tưởng <em>Paris</em> vì</h2>
+    </div>
+    <div class="why-list fade">
+      <div class="why-item">
+        <div class="why-num">1</div>
+        <div>
+          <h3 data-i18n="why1_t">Minh bạch tuyệt đối</h3>
+          <p data-i18n="why1_b">Rõ ràng về quy trình, giấy tờ và kỳ vọng. Mình nói thẳng, không mập mờ.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">2</div>
+        <div>
+          <h3 data-i18n="why2_t">Quyền lợi của bạn là số 1</h3>
+          <p data-i18n="why2_b">Nếu giải pháp không phù hợp, mình sẵn sàng nói “không”. Mình không nhận khách hàng bằng mọi giá.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">3</div>
+        <div>
+          <h3 data-i18n="why3_t">Giáo dục trước — bán hàng sau</h3>
+          <p data-i18n="why3_b">Mình giúp bạn hiểu sâu sắc vấn đề để tự tin ra quyết định. Mình không “vẽ” cho hay.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">4</div>
+        <div>
+          <h3 data-i18n="why4_t">Chiến lược tổng thể, không chỉ bán sản phẩm</h3>
+          <p data-i18n="why4_b">Tiền và thời gian bạn kiếm được đã rất khó khăn. Mình đưa giải pháp để bảo vệ công sức đó và giúp tiền tăng trưởng an toàn.</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">5</div>
+        <div>
+          <h3 data-i18n="why5_t">Hiểu sâu sắc văn hoá Việt</h3>
+          <p data-i18n="why5_b">Mình làm việc song ngữ, hiểu rõ áp lực và rào cản của gia đình Việt khi mới qua Mỹ — đặc biệt mong muốn tạo dựng tương lai tốt nhất cho con cái.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1548,31 +1613,18 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
 <section id="fit" class="section">
   <div class="container">
     <div class="fit-header fade">
-      <p class="eyebrow" data-i18n="fit_eyebrow">Phù hợp hay không?</p>
-      <h2 style="margin-top:12px" data-i18n-html="fit_h2">Smart Saving<br>dành cho <em>ai</em>?</h2>
-      <p style="margin-top:16px;color:var(--muted);font-size:15px;line-height:1.75" data-i18n="fit_intro">Không phải ai cũng cần Smart Saving ngay. Đây là cách nhận biết bạn có nên bắt đầu tìm hiểu hay chưa.</p>
+      <p class="eyebrow" data-i18n="fit_eyebrow">Chân dung khách hàng</p>
+      <h2 style="margin-top:12px" data-i18n-html="fit_h2">Mình sẽ là người đồng hành<br><em>phù hợp nhất</em> nếu</h2>
+      <p style="margin-top:16px;color:var(--muted);font-size:15px;line-height:1.75" data-i18n="fit_intro">Gia đình bạn đang tìm một hướng đi tài chính rõ ràng — không áp lực, không jargon, hoàn toàn minh bạch.</p>
     </div>
-    <div class="fit-grid fade">
-      <div class="fit-col yes">
-        <h3 data-i18n="fit_yes_h">Smart Saving dành cho bạn nếu</h3>
+    <div class="fit-grid fade" style="grid-template-columns:1fr;max-width:640px">
+      <div class="fit-col yes" style="border-color:rgba(14,92,107,0.25)">
         <ul>
-          <li data-i18n="fit_y1">Có thu nhập ổn định nhưng tiền cứ vào rồi ra</li>
-          <li data-i18n="fit_y2">Không rành stock, không muốn tự quản lý thị trường</li>
-          <li data-i18n="fit_y3">Đang nghĩ về hưu trí, quỹ học cho con, hoặc tương lai gia đình</li>
-          <li data-i18n="fit_y4">Muốn giải thích hoàn toàn bằng tiếng Việt</li>
-          <li data-i18n="fit_y5">Sẵn sàng đặt lịch 1 buổi tư vấn 60 phút</li>
-          <li data-i18n="fit_y6">Muốn tách tiền tiết kiệm khỏi tiền kinh doanh / tiền chi tiêu hàng ngày</li>
+          <li data-i18n="fit_y1">Đang muốn ổn định tài chính lâu dài và chuẩn bị tương lai vững chắc cho con cái</li>
+          <li data-i18n="fit_y2">Cần một người tư vấn rõ ràng, tử tế, và minh bạch 100%</li>
+          <li data-i18n="fit_y3">Thích những kế hoạch dễ hiểu, có định hướng rõ ràng và tuyệt đối không tạo áp lực</li>
         </ul>
-      </div>
-      <div class="fit-col no">
-        <h3 data-i18n="fit_no_h">Chưa phù hợp nếu bạn</h3>
-        <ul>
-          <li data-i18n="fit_n1">Tài chính đang căng — ưu tiên ổn định trước mắt</li>
-          <li data-i18n="fit_n2">Chỉ muốn bỏ tiền vài năm rồi rút ra ngay</li>
-          <li data-i18n="fit_n3">Tìm giải pháp làm giàu nhanh, không muốn kế hoạch dài hạn</li>
-          <li data-i18n="fit_n4">Không có thời gian cho 1 buổi tư vấn 60 phút</li>
-          <li data-i18n="fit_n5">Chỉ muốn nghe lời hứa lợi nhuận cao — không quan tâm hiểu cơ chế</li>
-        </ul>
+        <p class="fit-note" data-i18n="fit_note">Mình làm việc với mọi gia đình Việt ở Mỹ — không chỉ riêng các mẹ bỉm sữa.</p>
       </div>
     </div>
   </div>
@@ -1649,7 +1701,7 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
       </div>
     </div>
     <div class="deliver-cta fade">
-      <a href="#cta-form" class="btn-submit" style="display:inline-flex;width:auto;padding:0 32px;height:50px;align-items:center;text-decoration:none" data-i18n="deliver_btn">Đặt lịch tư vấn</a>
+      <a href="#cta-form" class="btn-submit" style="display:inline-flex;width:auto;padding:0 32px;height:50px;align-items:center;text-decoration:none" data-i18n="deliver_btn">Nhắn cho Paris — đặt lịch miễn phí</a>
     </div>
   </div>
 </section>
@@ -1728,25 +1780,25 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
 <section id="process" class="section">
   <div class="container">
     <div class="process-header fade">
-      <p class="eyebrow eyebrow--on-dark" data-i18n="process_eyebrow">Quy trình đơn giản</p>
-      <h2 style="margin-top:12px" data-i18n-html="process_h2"><span class="process-num-inline">3</span> bước để <em>bắt đầu</em></h2>
-      <p data-i18n="process_intro">Không áp lực. Không thủ tục phức tạp. Paris Phương đồng hành từ đầu đến cuối.</p>
+      <p class="eyebrow eyebrow--on-dark" data-i18n="process_eyebrow">Quy trình làm việc</p>
+      <h2 style="margin-top:12px" data-i18n-html="process_h2">Rất đơn giản —<br><em>không áp lực</em></h2>
+      <p data-i18n="process_intro">Ba bước để chúng ta cùng xem tình huống thực tế của gia đình bạn và tìm hướng Smart Savings phù hợp nhất.</p>
     </div>
     <div class="process-steps fade">
       <div class="process-step">
         <div class="process-num">01</div>
-        <h3 data-i18n="process1_t">Điền thông tin</h3>
-        <p data-i18n="process1_b">Gửi form — mất khoảng 1 phút.</p>
+        <h3 data-i18n="process1_t">Lắng nghe (Discovery)</h3>
+        <p data-i18n="process1_b">Một buổi trò chuyện ngắn để mình hiểu hoàn cảnh, ngân sách và mong muốn thực sự của gia đình bạn.</p>
       </div>
       <div class="process-step">
         <div class="process-num">02</div>
-        <h3 data-i18n="process2_t">Chọn giờ hẹn</h3>
-        <p data-i18n="process2_b">Chuyển sang trang đặt lịch Calendly để chọn khung giờ phù hợp.</p>
+        <h3 data-i18n="process2_t">Thiết kế chiến lược (Strategy)</h3>
+        <p data-i18n="process2_b">Mình đưa ra các giải pháp Smart Savings phù hợp nhất — giải thích cặn kẽ để bạn hiểu trước khi đưa ra bất kỳ quyết định nào.</p>
       </div>
       <div class="process-step">
         <div class="process-num">03</div>
-        <h3 data-i18n="process3_t">Buổi tư vấn 60 phút</h3>
-        <p data-i18n="process3_b">Gặp Paris Phương 1–1 — minh họa kế hoạch, giải thích bằng tiếng Việt, không ép mua.</p>
+        <h3 data-i18n="process3_t">Đồng hành lâu dài (Support)</h3>
+        <p data-i18n="process3_b">Không chỉ dừng ở lúc ký giấy tờ — mình review kế hoạch hàng năm và hỗ trợ gia đình bạn trên chặng đường dài.</p>
       </div>
     </div>
   </div>
@@ -1757,14 +1809,15 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
   <div class="container">
     <div class="cta-inner fade">
       <div class="cta-left">
-        <p class="eyebrow" data-i18n="cta_eyebrow">Bắt đầu ngay hôm nay</p>
-        <h2 style="margin-top:12px" data-i18n-html="cta_h2">Đặt lịch tư vấn<br><em>60 phút miễn phí</em></h2>
-        <p data-i18n="cta_p">Điền form → chọn giờ gặp trên lịch → buổi tư vấn 1–1 với Paris Phương. Không ép mua, không hứa lợi nhuận.</p>
+        <p class="eyebrow" data-i18n="cta_eyebrow">Lời mời cuối</p>
+        <h2 style="margin-top:12px" data-i18n-html="cta_h2">Cùng ngồi lại, xem tình huống<br>thực tế của <em>gia đình bạn</em></h2>
+        <p data-i18n="cta_p">Nếu bạn muốn tìm hướng Smart Savings phù hợp nhất — hãy nhắn cho mình. Điền form → chọn giờ gặp → buổi trò chuyện 1–1, hoàn toàn miễn phí.</p>
+        <p style="margin-top:16px;font-size:14px;color:var(--ink2);line-height:1.75;font-weight:500" data-i18n="cta_commit">Mình cam kết: cái gì hợp mình sẽ tư vấn cách làm, cái gì không hợp mình sẽ khuyên không nên — để bạn dễ đưa ra quyết định tốt nhất cho gia đình.</p>
         <div class="cta-features">
-          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f1">Tư vấn 1–1 với Paris Phương trực tiếp</span></div>
-          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f2">Nhận bản minh họa quyền lợi chi tiết bằng văn bản</span></div>
-          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f3">So sánh đa hãng — chọn gói phù hợp nhất</span></div>
-          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f4">Không có áp lực quyết định ngay</span></div>
+          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f1">Tư vấn 1–1 trực tiếp với Paris — song ngữ Việt/Anh</span></div>
+          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f2">Buổi đầu hoàn toàn miễn phí, không chi phí ẩn</span></div>
+          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f3">Không ép quyết định — bạn chọn thời điểm sẵn sàng</span></div>
+          <div class="cta-feature"><div class="cta-feature-dot"></div><span data-i18n="cta_f4">Minh họa rõ ràng trước khi bạn ký bất cứ thứ gì</span></div>
         </div>
       </div>
       <div class="cta-card" id="cfWrap">
@@ -1812,7 +1865,7 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
             </div>
             <p class="form-consent" data-i18n-html="form_consent">Bằng việc gửi form, bạn đồng ý với<br><a href="terms.html" target="_blank">Điều khoản dịch vụ</a> và <a href="privacy.html" target="_blank">Chính sách bảo mật</a>.</p>
             <button type="submit" class="btn-submit" id="cBtn">
-              <span id="cTxt" data-i18n="btn_c_submit">Đặt lịch tư vấn</span>
+              <span id="cTxt" data-i18n="btn_c_submit">Nhắn cho Paris ngay</span>
               <span class="btn-arr" id="cArr">→</span>
               <div class="spinner" id="cSpin"></div>
             </button>
@@ -1840,22 +1893,22 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
   <div class="container">
     <div class="faq-inner fade">
       <div class="faq-left">
-        <p class="eyebrow" data-i18n="faq_eyebrow">Giải đáp thắc mắc</p>
-        <h2 style="margin-top:12px" data-i18n-html="faq_h2">Những câu hỏi<br><em>hay gặp nhất</em></h2>
-        <p data-i18n="faq_intro">Không có câu hỏi nào là ngớ ngẩn. Đây là những điều khách hàng thường hỏi trước khi bắt đầu.</p>
+        <p class="eyebrow" data-i18n="faq_eyebrow">Câu hỏi thường gặp</p>
+        <h2 style="margin-top:12px" data-i18n-html="faq_h2">Những điều khách hàng<br>thường hỏi <em>Paris</em></h2>
+        <p data-i18n="faq_intro">Không có câu hỏi nào là ngớ ngẩn. Đây là những điều gia đình thường muốn biết trước khi bắt đầu.</p>
       </div>
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-btn"><span data-i18n="faq1_q">Mức đóng Smart Saving có cao không?</span><span class="faq-icon">+</span></button>
-          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq1_a">Mức đóng phụ thuộc tuổi, sức khỏe và mục tiêu — thường từ vài trăm đến vài nghìn USD/tháng. Đây là tiền bạn tích lũy cho chính mình, không phải chi phí mất đi. Paris Phương thiết kế mức phù hợp thu nhập thực tế của bạn.</div></div>
+          <button class="faq-btn"><span data-i18n="faq1_q">Tư vấn với Paris có mất phí không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq1_a">Hoàn toàn không. Buổi trò chuyện đầu tiên là để chúng ta xem có phù hợp làm việc cùng nhau hay không. Không có bất kỳ chi phí ẩn nào.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn"><span data-i18n="faq2_q">Tôi sợ mất tiền nếu dừng đóng giữa chừng?</span><span class="faq-icon">+</span></button>
-          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq2_a">Sau 2–3 năm đóng phí, tài khoản đã có giá trị nhất định. Nếu cần dừng, bạn có thể tạm hoãn đóng phí (dùng giá trị tài khoản duy trì hợp đồng) hoặc rút một phần. Bạn sẽ không mất trắng. Paris Phương giải thích rõ từng tình huống trước khi ký.</div></div>
+          <button class="faq-btn"><span data-i18n="faq2_q">Thu nhập trung bình, có tham gia Smart Savings được không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq2_a">Chắc chắn được. Tiết kiệm thông minh không đòi hỏi bạn phải giàu mới bắt đầu. Mình sẽ thiết kế chiến lược dựa trên đúng khả năng tài chính hiện tại — không gây áp lực lên cuộc sống hàng ngày.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn"><span data-i18n="faq3_q">Khi cần bồi thường, thủ tục có lâu không?</span><span class="faq-icon">+</span></button>
-          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq3_a">Thủ tục bồi thường hiện nay thường 5–15 ngày làm việc với đủ hồ sơ. Paris Phương hỗ trợ trực tiếp toàn bộ quá trình — chuẩn bị hồ sơ, nộp, theo dõi. Bạn không phải tự xoay sở một mình.</div></div>
+          <button class="faq-btn"><span data-i18n="faq3_q">Sau khi nghe tư vấn, chưa muốn làm ngay thì sao?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq3_a">Không sao cả! Quyết định hoàn toàn nằm ở bạn. Mình ở đây để cung cấp thông tin đúng và giải pháp tốt. Khi nào bạn thực sự sẵn sàng và thoải mái, chúng ta mới tiến hành.</div></div>
         </div>
         <div class="faq-item">
           <button class="faq-btn"><span data-i18n="faq4_q">Làm sao biết tư vấn viên nói thật?</span><span class="faq-icon">+</span></button>
@@ -1863,23 +1916,19 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
         </div>
         <div class="faq-item">
           <button class="faq-btn"><span data-i18n="faq5_q">Tôi đã có 401(k) rồi, cần thêm không?</span><span class="faq-icon">+</span></button>
-          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq5_a">401(k) chủ yếu cho hưu trí và phụ thuộc thị trường. Smart Saving bổ sung những gì 401(k) không có: bảo vệ bệnh hiểm nghèo, quỹ linh hoạt khi cần, và lớp an tâm tài chính cho gia đình — đặc biệt khi bạn không muốn tự quản lý stock.</div></div>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq5_a">401(k) chủ yếu cho hưu trí và phụ thuộc thị trường. Smart Saving bổ sung những gì 401(k) không có: bảo vệ bệnh hiểm nghèo, quỹ linh hoạt khi cần, và lớp an tâm tài chính cho gia đình.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn"><span data-i18n="faq6_q">Tôi còn trẻ, chưa cần vội đúng không?</span><span class="faq-icon">+</span></button>
-          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq6_a">Bắt đầu ở 28 thay vì 35 giúp bạn đóng phí thấp hơn 20–30% cho cùng mức quyền lợi, và thêm 7 năm tích lũy tạo ra chênh lệch tài sản rất lớn khi về hưu. Rủi ro không đợi bạn "già đủ".</div></div>
+          <button class="faq-btn"><span data-i18n="faq6_q">Buổi tư vấn 60 phút diễn ra thế nào?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq6_a">15 phút đầu: Paris lắng nghe mục tiêu và tình huống của bạn. 30 phút tiếp: minh họa Smart Saving theo số liệu thực. 15 phút cuối: giải đáp, so sánh ưu & nhược — bạn quyết định có tiếp tục hay không.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn"><span data-i18n="faq7_q">Buổi tư vấn 60 phút diễn ra thế nào?</span><span class="faq-icon">+</span></button>
-          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq7_a">15 phút đầu: Paris lắng nghe mục tiêu và tình huống của bạn. 30 phút tiếp: minh họa Smart Saving theo số liệu thực của bạn. 15 phút cuối: giải đáp thắc mắc, so sánh ưu & nhược — bạn quyết định có tiếp tục hay không.</div></div>
+          <button class="faq-btn"><span data-i18n="faq7_q">Thị trường giảm — tiền của tôi có mất không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq7_a">IUL được thiết kế để hạn chế rủi ro thị trường hơn stock trực tiếp — có cơ chế sàn (floor) bảo vệ giá trị tài khoản. Paris Phương minh họa cụ thể trên bảng số của bạn, không nói chung chung.</div></div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn"><span data-i18n="faq8_q">Thị trường giảm — tiền của tôi có mất không?</span><span class="faq-icon">+</span></button>
-          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq8_a">IUL được thiết kế để hạn chế rủi ro thị trường hơn stock trực tiếp — có cơ chế sàn (floor) bảo vệ giá trị tài khoản. Paris Phương sẽ minh họa cụ thể trên bảng số của bạn, không nói chung chung.</div></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-btn"><span data-i18n="faq9_q">Tôi có thể rút tiền khi khẩn cấp không?</span><span class="faq-icon">+</span></button>
-          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq9_a">Có — sau một thời gian đóng phí, bạn có thể vay hoặc rút một phần giá trị tài khoản theo điều khoản hợp đồng. Paris Phương giải thích rõ từng tình huống, phí và ảnh hưởng trước khi bạn ký.</div></div>
+          <button class="faq-btn"><span data-i18n="faq8_q">Tôi có thể rút tiền khi khẩn cấp không?</span><span class="faq-icon">+</span></button>
+          <div class="faq-body"><div class="faq-body-inner" data-i18n="faq8_a">Có — sau một thời gian đóng phí, bạn có thể vay hoặc rút một phần giá trị tài khoản theo điều khoản hợp đồng. Paris Phương giải thích rõ từng tình huống, phí và ảnh hưởng trước khi bạn ký.</div></div>
         </div>
       </div>
     </div>
@@ -1891,15 +1940,15 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
   <div class="container">
     <div class="footer-cta-inner fade">
       <div>
-        <p class="eyebrow" style="color:var(--teal2)" data-i18n="ft_eyebrow">Sẵn sàng chưa?</p>
-        <h2 style="margin-top:12px" data-i18n-html="ft_h2">Để lại số —<br>Paris Phương<br>sẽ gọi cho <em>bạn</em></h2>
-        <p data-i18n-html="ft_p">Tư vấn miễn phí · Không ràng buộc<br>Phản hồi trong 30 phút giờ hành chính</p>
+        <p class="eyebrow" style="color:var(--teal2)" data-i18n="ft_eyebrow">Sẵn sàng bắt đầu?</p>
+        <h2 style="margin-top:12px" data-i18n-html="ft_h2">Nhắn cho Paris —<br>mình sẽ <em>đồng hành</em></h2>
+        <p data-i18n-html="ft_p">Tư vấn miễn phí · Không ràng buộc<br>Cái gì hợp mình tư vấn, cái gì không hợp mình khuyên không nên</p>
       </div>
       <div>
         <div class="footer-form" id="ftWrap">
           <input type="tel" id="ftPhone" placeholder="Số điện thoại của bạn" inputmode="numeric" data-i18n-placeholder="ft_ph">
           <p class="form-consent form-consent--dark" data-i18n-html="form_consent">Bằng việc gửi form, bạn đồng ý với<br><a href="terms.html" target="_blank">Điều khoản dịch vụ</a> và <a href="privacy.html" target="_blank">Chính sách bảo mật</a>.</p>
-          <button class="btn-teal" onclick="submitFooter()" data-i18n="ft_btn">Đặt lịch tư vấn</button>
+          <button class="btn-teal" onclick="submitFooter()" data-i18n="ft_btn">Nhắn cho Paris ngay</button>
         </div>
         <div class="footer-note" id="ftNote" data-i18n="ft_note">Thông tin bảo mật tuyệt đối. Không spam.</div>
       </div>
@@ -1918,25 +1967,25 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
 </footer>
 
 <div class="sticky-cta" id="stickyCta">
-  <a href="#cta-form" data-i18n="sticky_cta">Đặt lịch tư vấn</a>
+  <a href="#cta-form" data-i18n="sticky_cta">Nhắn cho Paris — đặt lịch miễn phí</a>
 </div>
 
 <script>
 /* ── BILINGUAL (VI / EN) ── */
 const I18N_EN = {
-  meta_title: 'Paris Phuong — Insurance Advisor',
-  meta_desc: 'Smart Saving for Vietnamese-American families — insurance, retirement, college planning. Free consultation in Vietnamese with Paris Phuong.',
-  nav_cta: 'Book a consultation',
+  meta_title: 'Paris Phuong — Life Insurance Advisor',
+  meta_desc: 'Paris Phuong helps Vietnamese-American families build Smart Savings, early retirement, and healthy finances. Free, transparent, bilingual consultation.',
+  nav_cta: 'Message Paris — book free session',
   nav_about: 'About',
   nav_benefits: 'Benefits',
   nav_iul: 'Smart Saving',
   nav_testimonials: 'Clients',
-  hero_kicker: 'Insurance advisor',
-  hero_services: 'Retirement planning · Insurance · College planning · Smart Saving · IUL',
-  hero_h1: 'You earn money,<br>but <em>can&rsquo;t&nbsp;keep</em><br>it',
-  hero_deck: 'Own a smart system that helps your money grow steadily — simple, stable, explained fully in Vietnamese.',
+  hero_kicker: 'I\'m Paris — Life Insurance Advisor',
+  hero_services: 'Founder, The Next Việt · Smart Savings · Early retirement',
+  hero_h1: 'Helping Vietnamese families <em>avoid losing money</em> and build a safe future in America',
+  hero_deck: 'I\'m a Vietnamese-American mom with a modern, practical mindset. I help your family build a stable home and healthy finances through Smart Savings and early retirement — explained clearly, no jargon.',
   hero_trust: 'Trusted by 200+ Vietnamese-American families',
-  byline_title: '7 years · MDRT · Independent insurance advisor',
+  byline_title: 'Life Insurance Advisor · Founder, The Next Việt · 7 years · MDRT',
   stat1: 'Families<br>protected',
   stat_val2: '$15M+',
   stat2: 'Benefits<br>paid out',
@@ -1967,7 +2016,7 @@ const I18N_EN = {
   need3: 'College planning',
   need4: 'Smart Saving',
   need5: 'IUL',
-  btn_h_submit: 'Book a consultation',
+  btn_h_submit: 'Message Paris — book free session',
   form_consent: 'By submitting this form, you agree to our<br><a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>.',
   privacy_h: 'Fully confidential. No third-party sharing. No pressure to buy.',
   success_h_title: 'Information received!',
@@ -1976,28 +2025,29 @@ const I18N_EN = {
   ticker_exp: '7 years experience',
   ticker_clients: '200+ families',
   partners_label: 'Partnering with leading U.S. insurers',
-  intro_quote: '"You don\'t need another way to earn money. You need a <em>clear system</em> to keep it." <cite>— Paris Phuong</cite>',
-  intro_p1: 'You are too busy — and other financial plans only add more confusion. Smart Saving is a system that helps you accumulate even while life stays busy.',
-  intro_p2: 'If you work hard and earn well but money still comes in and goes out — the issue is not effort. You need a clear system to keep money for yourself and your future.',
-  about_eyebrow: 'About Paris Phuong',
-  about_h2: 'Hi, I\'m <em>Paris</em>',
-  about_p1: 'My mission is to help Vietnamese families in the U.S. not lose money simply because they lack a clear system. I built Smart Saving for my mom — she does not speak English well and could easily be disadvantaged without proper setup from the start.',
-  about_p2: 'After 7 years with 200+ families, Paris Phuong does not read from a script — I listen in Vietnamese, explain pros and cons clearly, and only recommend when you truly understand and feel confident deciding.',
+  intro_quote: '"You want to plan for your children\'s future — but you don\'t want scare tactics or being pushed to buy what you don\'t understand." <cite>— Paris Phuong</cite>',
+  intro_p1: 'As a first-generation Vietnamese family in America, everything feels new and uncertain. You work incredibly hard — yet these worries never leave your mind.',
+  intro_p2: 'I\'m here to give you a clear path designed for Vietnamese-American families — transparent, no pressure, no complex financial jargon.',
+  about_eyebrow: 'About me',
+  about_h2: 'Hi, I\'m <em>Paris</em> 👋',
+  about_p1: 'A Vietnamese-American mom with a fresh, practical mindset. I became a Life Insurance Advisor because I believe Vietnamese families in America deserve a clear financial direction.',
+  about_p2: 'You don\'t have to stay confused, fear making mistakes, or navigate chaos alone. After 7 years with 200+ families, I listen in Vietnamese, explain thoroughly, and only recommend when you truly understand and feel confident.',
   about_hl1: 'Clients<br>protected',
   about_num2: '7 years',
   about_hl2: 'Industry<br>experience',
   about_num3: '$15M+',
   about_hl3: 'Benefits<br>paid out',
   about_hl4: '3 years<br>in a row',
-  pain_eyebrow: 'What no one says out loud',
-  pain_h2: 'You don\'t need<br>another way to <em>earn</em>',
-  pain_right: 'You need a system to keep your money. Most Vietnamese-Americans earn $8k–$20k/month — work hard, save — yet still feel unsafe. Here are the three most common reasons.',
-  pain1_t: 'One event can wipe out years of savings',
-  pain1_b: 'Cancer treatment in the U.S. can cost $150,000–$300,000+. Without a protection fund, where will that money come from?',
-  pain2_t: 'When the breadwinner is gone — the whole family suffers',
-  pain2_b: 'School fees, loan payments, living costs — none of them stop when income stops. Who will carry that burden for you?',
-  pain3_t: 'Markets go up and down — savings never feel safe',
-  pain3_b: 'Many earn $8k–$20k/month but still have no real assets. Money in stocks swings with the market — while you need a more stable system.',
+  pain_eyebrow: 'The real struggle',
+  pain_h2: 'I understand what<br>you\'re <em>going through</em>',
+  pain_right: 'As a first-generation Vietnamese family in America, everything feels new and uncertain. You work incredibly hard — yet these worries keep weighing on your mind.',
+  pain1_t: '"Where do I keep my hard-earned money safe?"',
+  pain1_b: 'You earn well but don\'t know where to keep it — bank interest is low, stocks feel risky, and no one explains clearly in Vietnamese.',
+  pain2_t: '"What if I invest wrong or choose the wrong place?"',
+  pain2_b: 'Conflicting advice everywhere — afraid of losing money because you don\'t fully understand U.S. financial products or terms.',
+  pain3_t: '"Who can I trust in a foreign land?"',
+  pain3_b: 'You want to plan for your children but hate scare tactics, high-pressure sales, and complex financial jargon.',
+  pain_footer: 'I\'m here to help you find a clear path designed specifically for Vietnamese-American families.',
   sol_eyebrow: 'How it works',
   sol_h2: 'Protection <em>and</em>&nbsp;returns<br>at the same&nbsp;time',
   sol_p: 'Smart Saving (IUL) is not "pay and lose". Your money is fully protected while accumulating over time — without watching the stock market every day.',
@@ -2019,32 +2069,34 @@ const I18N_EN = {
   tbl_self: 'Self-managed',
   tbl_auto: 'Auto accumulation',
   tbl_tax: 'As regulated',
-  ben_eyebrow: 'What you get',
-  ben_h2: '<em>Smart Saving</em><br>what does it do for you?',
-  ben1_t: 'Flexible savings — even when life stays busy',
-  ben1_b: 'The system runs automatically each month. You focus on earning — not tracking the market or remembering transfers.',
-  ben2_t: 'Retirement peace of mind — beyond Social Security',
-  ben2_b: 'Long-term accumulation alongside your 401(k), with projected tax-free retirement income — illustrated clearly before you decide.',
-  ben3_t: 'Available when needed — without touching emergency savings',
-  ben3_b: 'Critical illness, hospital bills, unexpected events — a dedicated protection fund. No selling assets, borrowing, or wiping out your bank account.',
-  ben4_t: 'Sleep well at night — your family is covered',
-  ben4_b: 'Know exactly how much your family is protected and where money accumulates — explained fully in Vietnamese, no jargon.',
-  fit_eyebrow: 'Is it right for you?',
-  fit_h2: 'Who is Smart Saving<br><em>for</em>?',
-  fit_intro: 'Not everyone needs Smart Saving right now. Here is how to know if you should start exploring.',
-  fit_yes_h: 'Smart Saving may be for you if',
-  fit_y1: 'You have steady income but money keeps coming in and going out',
-  fit_y2: 'You are not into stocks and do not want to manage the market yourself',
-  fit_y3: 'You are thinking about retirement, college funds, or your family\'s future',
-  fit_y4: 'You want everything explained fully in Vietnamese',
-  fit_y5: 'Ready to book a 60-minute consultation',
-  fit_y6: 'You want savings separate from business money / daily spending',
-  fit_no_h: 'It may not be right if you',
-  fit_n1: 'Finances are tight right now — stability comes first',
-  fit_n2: 'You only want to put money in for a few years then withdraw',
-  fit_n3: 'You want a quick get-rich solution, not a long-term plan',
-  fit_n4: 'You cannot spare 60 minutes for a consultation',
-  fit_n5: 'You only want high-profit promises — not interested in understanding how it works',
+  ben_eyebrow: 'The solution',
+  ben_h2: 'Working with Paris,<br>what do you <em>get</em>?',
+  ben_intro: 'I\'ll help you set up a clear financial roadmap — no vague promises, only what truly fits your family.',
+  ben1_t: 'A Smart Savings plan',
+  ben1_b: 'So your money starts working for you — steady accumulation, protection layer, explained thoroughly before you decide.',
+  ben2_t: 'Peace of mind at work — no more "working hard but still worried"',
+  ben2_b: 'Earn and accumulate the right way so your family\'s financial foundation grows stronger — without depending on market luck.',
+  ben3_t: 'Clear direction for your future',
+  ben3_b: 'You know exactly where you\'re heading — retirement, kids\' education, family security — and the realistic path to get there.',
+  why_eyebrow: 'Why choose me',
+  why_h2: 'You can trust <em>Paris</em> because',
+  why1_t: 'Absolute transparency',
+  why1_b: 'Clear about process, paperwork, and expectations. I speak straight — no vague promises.',
+  why2_t: 'Your interests come first',
+  why2_b: 'If a solution isn\'t right for you, I\'ll say no. I don\'t take clients at any cost.',
+  why3_t: 'Education before sales',
+  why3_b: 'I help you deeply understand the issue so you decide with confidence. I don\'t oversell.',
+  why4_t: 'Holistic strategy, not just products',
+  why4_b: 'Your money and time are hard-earned. I offer solutions to protect that effort and grow it safely.',
+  why5_t: 'Deep understanding of Vietnamese culture',
+  why5_b: 'I work bilingually and understand the pressures Vietnamese families face in America — especially the desire to build the best future for their children.',
+  fit_eyebrow: 'Ideal client profile',
+  fit_h2: 'I\'m the best fit<br>if your family',
+  fit_intro: 'You\'re looking for a clear financial direction — no pressure, no jargon, fully transparent.',
+  fit_y1: 'Wants long-term financial stability and a solid future for your children',
+  fit_y2: 'Needs an advisor who is clear, kind, and 100% transparent',
+  fit_y3: 'Prefers easy-to-understand plans with clear direction and zero pressure',
+  fit_note: 'I work with all Vietnamese-American families — not just new moms.',
   iul_eyebrow: 'Quick simulation',
   iul_h2: 'Calculate your<br><em>Smart Saving</em>',
   iul_intro: 'Enter your age and monthly savings to estimate initial insurance coverage, projected cash value at age 67, and projected annual tax-free income.',
@@ -2066,16 +2118,16 @@ const I18N_EN = {
   deliver3_b: 'Paris Phuong compares leading U.S. insurers — best fit, not a single pushed product.',
   deliver4_t: 'Lifetime roadmap',
   deliver4_b: 'Not sell-and-forget. Paris Phuong monitors contracts, supports claims, and adjusts when life changes.',
-  deliver_btn: 'Book a consultation',
-  process_eyebrow: 'Simple process',
-  process_h2: '<span class="process-num-inline">3</span> steps to <em>get started</em>',
-  process_intro: 'No pressure. No complex paperwork. Paris Phuong guides you from start to finish.',
-  process1_t: 'Fill in your details',
-  process1_b: 'Submit the form — takes about a minute.',
-  process2_t: 'Pick a time slot',
-  process2_b: 'Go to the Calendly booking page and pick a time that works for you.',
-  process3_t: '60-minute consultation',
-  process3_b: 'Meet Paris Phuong 1-on-1 — plan illustration in Vietnamese, no pressure to buy.',
+  deliver_btn: 'Message Paris — book free session',
+  process_eyebrow: 'How we work together',
+  process_h2: 'Simple —<br><em>no pressure</em>',
+  process_intro: 'Three steps to review your family\'s real situation and find the best Smart Savings direction.',
+  process1_t: 'Listen (Discovery)',
+  process1_b: 'A short conversation so I understand your situation, budget, and what your family truly wants.',
+  process2_t: 'Design strategy (Strategy)',
+  process2_b: 'I present the best Smart Savings options — explained thoroughly so you understand before any decision.',
+  process3_t: 'Long-term support (Support)',
+  process3_b: 'Not just signing paperwork — I review your plan annually and support your family for the long haul.',
   testi_eyebrow: 'Client stories',
   testi_h2: 'How Vietnamese-American<br>families <em>changed</em><br>their&nbsp;lives',
   testi1_text: 'I do nails in Texas with irregular income. Paris designed flexible premiums — now I know my kids have an education fund, and I can sleep if I get seriously ill.',
@@ -2098,13 +2150,14 @@ const I18N_EN = {
   case_pt_a2: 'Hospital fees covered — emergency savings untouched',
   case_pt_a3: '<strong>$100K</strong> education fund · <strong>$60K/year</strong> projected retirement income',
   case_footer2: 'Just ~$200 more/month than before — for full protection + future',
-  cta_eyebrow: 'Start today',
-  cta_h2: 'Book a free<br><em>60-minute session</em>',
-  cta_p: 'Fill out the form → pick a time on the calendar → 1-on-1 with Paris Phuong. No pressure, no profit promises.',
-  cta_f1: '1-on-1 consultation directly with Paris Phuong',
-  cta_f2: 'Detailed written benefit illustration',
-  cta_f3: 'Multi-insurer comparison — choose the best fit',
-  cta_f4: 'No pressure to decide immediately',
+  cta_eyebrow: 'Final invitation',
+  cta_h2: 'Let\'s sit down and review<br>your family\'s <em>real situation</em>',
+  cta_p: 'If you want to find the best Smart Savings direction — message me. Fill the form → pick a time → free 1-on-1 conversation.',
+  cta_commit: 'My promise: if it fits, I\'ll show you how. If it doesn\'t, I\'ll tell you not to — so you can make the best decision for your family.',
+  cta_f1: '1-on-1 directly with Paris — bilingual Vietnamese/English',
+  cta_f2: 'First session completely free, no hidden fees',
+  cta_f3: 'No pressure to decide — you choose when you\'re ready',
+  cta_f4: 'Clear illustration before you sign anything',
   form_c_overline: 'Your details',
   sel_need_c_def: 'What matters most to you?',
   need_c1: 'Insurance consultation',
@@ -2112,40 +2165,38 @@ const I18N_EN = {
   need_c3: 'College planning',
   need_c4: 'Smart Saving',
   need_c5: 'IUL program',
-  btn_c_submit: 'Book a consultation',
+  btn_c_submit: 'Message Paris now',
   privacy_c: 'Fully confidential. Free consultation, no pressure to buy.',
   success_c_title: 'Information received!',
   success_c_text: 'Redirecting you to <strong>book a consultation</strong>…',
-  faq_eyebrow: 'Questions answered',
-  faq_h2: 'Frequently asked<br><em>questions</em>',
-  faq_intro: 'No question is silly. Here is what clients usually ask before getting started.',
-  faq1_q: 'Are Smart Saving premiums expensive?',
-  faq1_a: 'Premiums depend on age, health, and goals — often from a few hundred to a few thousand USD/month. This is money you accumulate for yourself, not a cost you lose. Paris Phuong designs a level that fits your real income.',
-  faq2_q: 'What if I stop paying mid-way?',
-  faq2_a: 'After 2–3 years of paying, your account already has value. If you need to stop, you can pause premiums (using account value to maintain the contract) or withdraw partially. You will not lose everything. Paris Phuong explains each scenario clearly before you sign.',
-  faq3_q: 'When claiming, is the process slow?',
-  faq3_a: 'Claims today usually take 5–15 business days with complete documents. Paris Phuong supports the entire process — preparing files, submitting and tracking. You do not have to handle it alone.',
+  faq_eyebrow: 'FAQ',
+  faq_h2: 'What clients often<br>ask <em>Paris</em>',
+  faq_intro: 'No question is silly. Here is what families usually want to know before getting started.',
+  faq1_q: 'Does consulting with Paris cost anything?',
+  faq1_a: 'Not at all. The first conversation is to see if we\'re a good fit to work together. There are no hidden fees.',
+  faq2_q: 'We have average income — can we still do Smart Savings?',
+  faq2_a: 'Absolutely. Smart Savings doesn\'t require you to be wealthy to start. I design a strategy based on your actual finances — without pressure on daily life.',
+  faq3_q: 'What if I\'m not ready to proceed after the consultation?',
+  faq3_a: 'That\'s completely fine! The decision is entirely yours. I\'m here to provide accurate information and good options. We only proceed when you\'re truly ready and comfortable.',
   faq4_q: 'How do I know the advisor is telling the truth?',
   faq4_a: 'Paris Phuong provides a detailed written benefit illustration before you decide — no numbers are verbal only. You can compare multiple plans, ask anytime, with no pressure to sign immediately.',
   faq5_q: 'I already have a 401(k) — do I need more?',
-  faq5_a: '401(k) is mainly for retirement and follows the market. Smart Saving adds what 401(k) does not: critical illness protection, flexible access when needed, and a financial safety layer — especially if you do not want to manage stocks yourself.',
-  faq6_q: 'I am still young — no rush, right?',
-  faq6_a: 'Starting at 28 instead of 35 means 20–30% lower premiums for the same benefits, plus 7 extra years of accumulation — a huge difference at retirement. Risk does not wait until you are "old enough".',
-  faq7_q: 'What happens in the 60-minute consultation?',
-  faq7_a: 'First 15 minutes: Paris listens to your goals and situation. Next 30 minutes: Smart Saving illustration with your real numbers. Final 15 minutes: Q&A, pros and cons — you decide whether to continue or not.',
-  faq8_q: 'If the market drops — do I lose my money?',
-  faq8_a: 'IUL is designed to limit market risk more than direct stocks — with floor mechanisms protecting account value. Paris Phuong illustrates this specifically on your numbers, not vague promises.',
-  faq9_q: 'Can I access money in an emergency?',
-  faq9_a: 'Yes — after a period of paying premiums, you can borrow or withdraw part of your account value per contract terms. Paris Phuong explains each scenario, fees, and impact clearly before you sign.',
-  ft_eyebrow: 'Ready?',
-  ft_h2: 'Leave your number —<br>Paris Phuong<br>will call <em>you</em>',
-  ft_p: 'Free consultation · No obligation<br>Response within 30 minutes during business hours',
+  faq5_a: '401(k) is mainly for retirement and follows the market. Smart Saving adds what 401(k) does not: critical illness protection, flexible access when needed, and a financial safety layer.',
+  faq6_q: 'What happens in the 60-minute consultation?',
+  faq6_a: 'First 15 minutes: Paris listens to your goals and situation. Next 30 minutes: Smart Saving illustration with your real numbers. Final 15 minutes: Q&A, pros and cons — you decide whether to continue or not.',
+  faq7_q: 'If the market drops — do I lose my money?',
+  faq7_a: 'IUL is designed to limit market risk more than direct stocks — with floor mechanisms protecting account value. Paris Phuong illustrates this specifically on your numbers, not vague promises.',
+  faq8_q: 'Can I access money in an emergency?',
+  faq8_a: 'Yes — after a period of paying premiums, you can borrow or withdraw part of your account value per contract terms. Paris Phuong explains each scenario, fees, and impact clearly before you sign.',
+  ft_eyebrow: 'Ready to start?',
+  ft_h2: 'Message Paris —<br>I\'ll <em>walk with you</em>',
+  ft_p: 'Free consultation · No obligation<br>If it fits I\'ll advise; if not I\'ll tell you not to',
   ft_ph: 'Your phone number',
-  ft_btn: 'Book a consultation',
+  ft_btn: 'Message Paris now',
   ft_note: 'Fully confidential. No spam.',
-  footer_copy: '© 2026 Paris Phuong · Insurance Advisor · Illustrations are for reference only, not profit guarantees.',
+  footer_copy: '© 2026 Paris Phuong · Life Insurance Advisor · Illustrations are for reference only, not profit guarantees.',
   footer_disclaimer: '* Illustrations are for reference only, not profit guarantees. Actual results depend on contract, health, and product terms. Paris Phuong does not promise income or guarantee results.',
-  sticky_cta: 'Book a consultation',
+  sticky_cta: 'Message Paris — book free session',
   link_terms: 'Terms of Service',
   link_privacy: 'Privacy Policy',
   err_generic: 'Something went wrong. Please contact us directly via Zalo.',
