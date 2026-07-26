@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta_title">Paris Phương — Đại lý Tài chính Bảo hiểm</title>
 <meta name="description" content="Smart Saving cho gia đình Việt tại Mỹ — bảo hiểm, hưu trí, tiết kiệm học. Tư vấn miễn phí bằng tiếng Việt cùng Paris Phương." data-i18n-content="meta_desc">
+<link rel="icon" href="fivicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="fivicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="fivicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="fivicon/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="fivicon/favicon-180.png">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 <script>
@@ -593,8 +598,9 @@ nav {
   font-style: italic; line-height: 1.45;
   color: var(--ink);
   text-wrap: balance;
+  hanging-punctuation: first last;
 }
-.intro-quote em { font-style: italic; color: var(--teal); }
+.intro-quote em { font-style: italic; color: var(--teal); white-space: nowrap; }
 .intro-quote cite { display: block; font-style: normal; font-family: 'Instrument Sans', sans-serif; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-weight: 500; margin-top: 20px; }
 .intro-text { font-size: 15px; color: var(--ink2); line-height: 1.8; text-wrap: pretty; }
 .intro-text p + p { margin-top: 16px; }
@@ -1071,6 +1077,8 @@ footer { background: #0a0908; padding: 24px 32px 28px; text-align: center; font-
   .compare { min-width: 480px; }
   .compare th, .compare td { padding: 12px 14px; font-size: 12px; }
   .compare td:first-child { white-space: normal; }
+  .intro-quote-wrap { padding: 26px 22px; }
+  .intro-quote { font-size: 1.3rem; }
 }
 
 /* ── LANGUAGE PICKER & TOGGLE ── */
@@ -1388,7 +1396,7 @@ body.lang-pending:has(#langModal.open) { overflow: hidden; }
     <div class="intro-inner fade">
       <div class="intro-quote-wrap">
         <p class="intro-quote" data-i18n-html="intro_quote">
-          "Bạn không cần thêm cách kiếm tiền. Bạn cần một <em>hệ thống rõ ràng</em> để giữ lại tiền."
+          “Bạn không cần thêm cách kiếm tiền. Bạn cần một <em>hệ thống rõ ràng</em> để giữ lại tiền.”
           <cite>— Paris Phương</cite>
         </p>
       </div>
@@ -1976,7 +1984,7 @@ const I18N_EN = {
   ticker_exp: '7 years experience',
   ticker_clients: '200+ families',
   partners_label: 'Partnering with leading U.S. insurers',
-  intro_quote: '"You don\'t need another way to earn money. You need a <em>clear system</em> to keep it." <cite>— Paris Phuong</cite>',
+  intro_quote: '“You don\'t need another way to earn money. You need a <em>clear system</em> to keep it.” <cite>— Paris Phuong</cite>',
   intro_p1: 'You are too busy — and other financial plans only add more confusion. Smart Saving is a system that helps you accumulate even while life stays busy.',
   intro_p2: 'If you work hard and earn well but money still comes in and goes out — the issue is not effort. You need a clear system to keep money for yourself and your future.',
   about_eyebrow: 'About Paris Phuong',
@@ -2274,14 +2282,16 @@ function buildBookingUrl(payload = {}) {
 }
 
 function saveBookingPayload(payload = {}) {
+  const data = {
+    name: payload.ho_ten || '',
+    phone: payload.sdt || '',
+    email: payload.email || '',
+    income: payload.thu_nhap || '',
+    need: payload.nhu_cau || ''
+  };
   try {
-    sessionStorage.setItem('pp_booking', JSON.stringify({
-      name: payload.ho_ten || '',
-      phone: payload.sdt || '',
-      email: payload.email || '',
-      income: payload.thu_nhap || '',
-      need: payload.nhu_cau || ''
-    }));
+    sessionStorage.setItem('pp_booking', JSON.stringify(data));
+    localStorage.setItem('pp_booking', JSON.stringify(data));
   } catch (_) {}
 }
 

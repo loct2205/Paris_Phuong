@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Đặt lịch tư vấn — Paris Phương</title>
 <meta name="description" content="Chọn khung giờ tư vấn 60 phút miễn phí cùng Paris Phương — đại lý tài chính bảo hiểm cho gia đình Việt tại Mỹ.">
+<link rel="icon" href="fivicon/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="fivicon/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="fivicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="fivicon/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="fivicon/favicon-180.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
@@ -281,6 +286,12 @@ html { scroll-behavior: smooth; }
 .book-success p {
   font-size: 15px; color: var(--muted); line-height: 1.65;
 }
+.book-success .success-redirect {
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--teal);
+  font-weight: 500;
+}
 body.is-booked .book-hero,
 body.is-booked .book-main,
 body.is-booked footer { display: none; }
@@ -353,7 +364,7 @@ footer {
   <div class="book-calendly-wrap" id="book-calendly">
     <div class="book-calendly-head">
       <h2 data-i18n="cal_h">Chọn thời gian</h2>
-      <p data-i18n="cal_p">Tên và email đã điền từ form — bạn chỉ cần chọn giờ</p>
+      <p data-i18n="cal_p">Thông tin đã điền sẵn — chọn giờ rồi bấm xác nhận</p>
     </div>
     <div id="calendly-embed"></div>
     <div id="calendly-placeholder" hidden>
@@ -400,6 +411,7 @@ footer {
   </div>
   <h2 data-i18n="success_title">Đã đặt lịch thành công!</h2>
   <p data-i18n="success_text">Kiểm tra email để xác nhận giờ hẹn. Paris Phương rất mong được gặp bạn trong buổi tư vấn 60 phút.</p>
+  <p class="success-redirect" id="successRedirect" data-i18n="success_redirect">Tự động về trang chủ sau 5 giây…</p>
 </section>
 
 <footer>
@@ -413,10 +425,11 @@ footer {
 
 <script>
 /* ══ CẤU HÌNH CALENDLY ══
-   1. Dán link event: https://calendly.com/paris-phuong/60-phut-tu-van
-   2. Invitee questions: CHỈ giữ Name + Email (mặc định) — KHÔNG thêm câu hỏi SĐT/thu nhập/nhu cầu
-      (đã thu trên form → lưu Google Sheet; name + email prefill tự động)
-   3. Confirmation page: hiển thị trong Calendly (hoặc redirect book.html?booked=1)
+   Paris vào event → Invitee questions:
+   - GIỮ Name + Email (mặc định)
+   - XÓA câu "Please share anything..." (form + Sheet đã có đủ)
+   - Tắt "Add guests" nếu được
+   Webhook invitee.created → Google Apps Script (ghi lich_hen)
 */
 const CALENDLY_EVENT_URL = 'https://calendly.com/parisphuong6886/30min?hide_event_type_details=1';
 /* Cùng URL với index.html — Google Apps Script hoặc Cloudflare Worker */
@@ -438,11 +451,12 @@ const I18N_EN = {
   prep3: 'Questions about 401(k), IUL, or current insurance',
   prep_note: 'Info from the form will be reviewed before your session.',
   cal_h: 'Select a time',
-  cal_p: 'Name and email pre-filled from the form — just pick a time',
+  cal_p: 'Your details are pre-filled — pick a time and confirm',
   ph_h: 'Calendar being set up',
   ph_p: 'The Calendly calendar is being set up. Paris Phuong will contact you to confirm your appointment.',
   success_title: 'Booking confirmed!',
   success_text: 'Check your email to confirm the time. Paris Phuong looks forward to your 60-minute session.',
+  success_redirect: 'Returning to home in 5 seconds…',
   footer_copy: '© 2026 Paris Phuong · Insurance Advisor',
   link_terms: 'Terms of Service',
   link_privacy: 'Privacy Policy'
@@ -487,20 +501,59 @@ function qp(name) {
   return new URLSearchParams(location.search).get(name) || '';
 }
 
+function getBookingData() {
+  const data = {
+    name: qp('name') || qp('ho_ten') || '',
+    email: qp('email') || '',
+    phone: qp('phone') || qp('sdt') || '',
+    income: qp('income') || qp('thu_nhap') || '',
+    need: qp('need') || qp('nhu_cau') || ''
+  };
+  try {
+    const raw = sessionStorage.getItem('pp_booking') || localStorage.getItem('pp_booking');
+    if (raw) {
+      const saved = JSON.parse(raw);
+      data.name = data.name || saved.name || '';
+      data.email = data.email || saved.email || '';
+      data.phone = data.phone || saved.phone || '';
+      data.income = data.income || saved.income || '';
+      data.need = data.need || saved.need || '';
+    }
+  } catch (_) {}
+  return data;
+}
+
+function buildPrefillNotes(data, lang) {
+  const parts = [];
+  if (data.phone) parts.push((lang === 'en' ? 'Phone: ' : 'SĐT: ') + data.phone);
+  if (data.income) parts.push((lang === 'en' ? 'Income: ' : 'Thu nhập: ') + data.income);
+  if (data.need) parts.push((lang === 'en' ? 'Need: ' : 'Nhu cầu: ') + data.need);
+  return parts.join(' | ');
+}
+
 function buildPrefill() {
-  let name = qp('name') || qp('ho_ten');
-  let email = qp('email');
-  if (!name && !email) {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem('pp_booking') || '{}');
-      name = name || saved.name || '';
-      email = email || saved.email || '';
-    } catch (_) {}
-  }
+  const data = getBookingData();
+  const lang = localStorage.getItem('pp_lang') || 'vi';
   const prefill = {};
-  if (name) prefill.name = name;
-  if (email) prefill.email = email;
+  if (data.name) prefill.name = data.name;
+  if (data.email) prefill.email = data.email;
+  const notes = buildPrefillNotes(data, lang);
+  if (notes) prefill.customAnswers = { a1: notes };
   return prefill;
+}
+
+function calendlyEmbedUrl() {
+  const base = CALENDLY_EVENT_URL.split('?')[0];
+  const data = getBookingData();
+  const lang = localStorage.getItem('pp_lang') || 'vi';
+  const params = new URLSearchParams();
+  params.set('hide_event_type_details', '1');
+  params.set('hide_gdpr_banner', '1');
+  if (data.name) params.set('name', data.name);
+  if (data.email) params.set('email', data.email);
+  const notes = buildPrefillNotes(data, lang);
+  if (notes) params.set('a1', notes);
+  return base + '?' + params.toString();
 }
 
 function getDisplayName() {
@@ -593,6 +646,37 @@ function showBookingSuccess(calendlyPayload) {
   try { sessionStorage.setItem('pp_booked', '1'); } catch (_) {}
   if (typeof gtag !== 'undefined') gtag('event', 'calendly_scheduled', { event_category: 'booking' });
   history.replaceState(null, '', 'book.html?booked=1');
+  scheduleHomeRedirect();
+}
+
+let homeRedirectTimer = null;
+
+function scheduleHomeRedirect() {
+  if (homeRedirectTimer) return;
+  const el = document.getElementById('successRedirect');
+  const lang = localStorage.getItem('pp_lang') || 'vi';
+  let sec = 5;
+  const tpl = lang === 'en'
+    ? 'Returning to home in {s}s…'
+    : 'Tự động về trang chủ sau {s} giây…';
+  const render = () => {
+    if (el) el.textContent = tpl.replace('{s}', String(sec));
+  };
+  render();
+  const tick = () => {
+    sec -= 1;
+    if (sec <= 0) {
+      try {
+        sessionStorage.removeItem('pp_booked');
+        sessionStorage.removeItem('pp_booking');
+      } catch (_) {}
+      window.location.href = 'index.html';
+      return;
+    }
+    render();
+    homeRedirectTimer = setTimeout(tick, 1000);
+  };
+  homeRedirectTimer = setTimeout(tick, 1000);
 }
 
 function confirmBookingToSheet(calendlyPayload) {
@@ -616,12 +700,6 @@ function confirmBookingToSheet(calendlyPayload) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   }).catch(() => {});
-}
-
-function calendlyEmbedUrl() {
-  const sep = CALENDLY_EVENT_URL.includes('?') ? '&' : '?';
-  if (CALENDLY_EVENT_URL.includes('hide_event_type_details')) return CALENDLY_EVENT_URL;
-  return CALENDLY_EVENT_URL + sep + 'hide_event_type_details=1';
 }
 
 function resizeCalendly(h) {
