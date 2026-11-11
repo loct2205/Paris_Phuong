@@ -2266,7 +2266,7 @@ initLang();
 </script>
 
 <script>
-const SCRIPT_URL = "https://script.google.com/macros/s/PASTE_YOUR_DEPLOYMENT_URL_HERE/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRv9lVGplP4UL0rJXyXCx-O6ai3u3x4-ZMQSGeqTh0Z1E-jdFAi42yjXzzLLWEAM2zmg/exec";
 const BOOKING_URL = "book.html";
 
 function buildBookingUrl(payload = {}) {
@@ -2346,7 +2346,7 @@ async function doSubmit(payload, btnIds) {
   setLoad(btnIds, true);
   if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { event_category: 'form', event_label: payload.nhu_cau || '', thu_nhap: payload.thu_nhap, utm_source: payload.utm_source });
   try {
-    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ...payload, lang: currentLang }) });
     saveBookingPayload(payload);
     window.location.href = buildBookingUrl(payload);
   } catch(e) {
@@ -2378,7 +2378,7 @@ async function submitFooter() {
   }
   if (typeof gtag !== 'undefined') gtag('event','generate_lead',{event_category:'footer_form'});
   try {
-    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ sdt: ph, utm_source: utm('utm_source'), form: 'footer' }) });
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ sdt: ph, utm_source: utm('utm_source'), form: 'footer', lang: currentLang }) });
     saveBookingPayload({ sdt: ph });
     window.location.href = buildBookingUrl({ sdt: ph });
   } catch(e) { note.textContent = currentLang === 'en' ? I18N_EN.footer_fail : 'Có lỗi, vui lòng thử lại.'; }
