@@ -1,5 +1,5 @@
 /**
- * PARIS PHƯƠNG — Google Apps Script (Calendly Free)
+ * PARIS PHƯƠNG - Google Apps Script (Calendly Free)
  * 1. Nhận form từ landing page → ghi Sheet
  * 2. Nhận xác nhận đặt lịch từ book.html → gọi Calendly API lấy giờ hẹn
  * 3. syncCalendly() chạy định kỳ → cập nhật đổi giờ / hủy lịch / lịch đặt thẳng trên Calendly
@@ -117,7 +117,7 @@ function fetchBookingInfo(eventUri, inviteeUri) {
 
 /**
  * Đồng bộ lịch từ Calendly → Sheet: đổi giờ, hủy lịch, và lịch khách đặt thẳng
- * trên Calendly (không qua form). Chạy bằng trigger — xem installSyncTrigger().
+ * trên Calendly (không qua form). Chạy bằng trigger - xem installSyncTrigger().
  */
 function syncCalendly() {
   const token = getToken();
@@ -219,7 +219,7 @@ function getToken() {
   return PropertiesService.getScriptProperties().getProperty('CALENDLY_TOKEN');
 }
 
-// event_uri comes from the browser — only ever fetch Calendly's own API.
+// event_uri comes from the browser - only ever fetch Calendly's own API.
 function isCalendlyUri(v, type) {
   return typeof v === 'string' && v.indexOf(CALENDLY_API + '/' + type + '/') === 0;
 }
@@ -288,14 +288,14 @@ function json(obj) {
 /** Tạo tab Leads + cấp quyền. Chạy 1 lần. */
 function setup() {
   getSheet();
-  Logger.log('OK — tab "' + SHEET_NAME + '" đã sẵn sàng');
+  Logger.log('OK - tab "' + SHEET_NAME + '" đã sẵn sàng');
 }
 
 /** Kiểm tra token Calendly có hoạt động không. */
 function testCalendlyToken() {
   const me = calendlyGet(CALENDLY_API + '/users/me');
   if (!me) throw new Error('Chưa có CALENDLY_TOKEN trong Script Properties');
-  Logger.log('Token OK — tài khoản: ' + me.resource.name + ' <' + me.resource.email + '>');
+  Logger.log('Token OK - tài khoản: ' + me.resource.name + ' <' + me.resource.email + '>');
 }
 
 /** Cài trigger chạy syncCalendly() mỗi 30 phút. Chạy 1 lần. */

@@ -1,8 +1,8 @@
 /**
- * PARIS PHƯƠNG — Cloudflare Worker
+ * PARIS PHƯƠNG - Cloudflare Worker
  * Proxy bảo mật giữa landing page và Google Sheets
  *
- * SECRET nằm hoàn toàn server-side — không ai đọc được từ browser
+ * SECRET nằm hoàn toàn server-side - không ai đọc được từ browser
  *
  * SETUP (5 phút):
  * 1. Vào https://dash.cloudflare.com → Workers & Pages → Create Worker
@@ -27,7 +27,7 @@ export default {
       return corsResponse(JSON.stringify({ ok: false, error: 'Method not allowed' }), 405, env);
     }
 
-    // ── Kiểm tra Origin — chỉ cho phép domain landing page ──
+    // ── Kiểm tra Origin - chỉ cho phép domain landing page ──
     const origin = request.headers.get('Origin') || '';
     const allowed = env.ALLOWED_ORIGIN || '';
     if (allowed && !origin.includes(allowed.replace('https://', '').replace('http://', ''))) {
@@ -61,7 +61,7 @@ export default {
       const key = `lead:${sdt.replace(/\s/g, '')}`;
       const exists = await env.RATE_KV.get(key);
       if (exists) {
-        // SĐT này đã submit trong 10 phút qua — bỏ qua nhưng vẫn trả success
+        // SĐT này đã submit trong 10 phút qua - bỏ qua nhưng vẫn trả success
         return corsResponse(JSON.stringify({ ok: true, note: 'duplicate' }), 200, env);
       }
       await env.RATE_KV.put(key, '1', { expirationTtl: 600 }); // 10 phút
@@ -73,7 +73,7 @@ export default {
       return corsResponse(JSON.stringify({ ok: false, error: 'Server config error' }), 500, env);
     }
 
-    // Sanitize — chỉ lấy những field cần thiết, bỏ qua mọi thứ khác
+    // Sanitize - chỉ lấy những field cần thiết, bỏ qua mọi thứ khác
     const payload = {
       ho_ten:       sanitize(body.ho_ten, 100),
       sdt:          sanitize(body.sdt, 20),
@@ -97,7 +97,7 @@ export default {
         body:    JSON.stringify(payload),
       });
 
-      // Apps Script dùng no-cors nên có thể không trả về body — coi là thành công
+      // Apps Script dùng no-cors nên có thể không trả về body - coi là thành công
       return corsResponse(JSON.stringify({ ok: true }), 200, env);
 
     } catch (err) {

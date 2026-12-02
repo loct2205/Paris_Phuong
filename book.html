@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đặt lịch tư vấn — Paris Phương</title>
-<meta name="description" content="Chọn khung giờ tư vấn 60 phút miễn phí cùng Paris Phương — đại lý tài chính bảo hiểm cho gia đình Việt tại Mỹ.">
+<title>Đặt lịch tư vấn - Paris Phương</title>
+<meta name="description" content="Chọn khung giờ tư vấn 60 phút miễn phí cùng Paris Phương - đại lý tài chính bảo hiểm cho gia đình Việt tại Mỹ.">
 <link rel="icon" href="fivicon/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="fivicon/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="fivicon/favicon-32.png">
@@ -81,7 +81,7 @@ nav {
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* ── HERO (gọn — không chặn hành động chính) ── */
+/* ── HERO (gọn - không chặn hành động chính) ── */
 .book-hero {
   background: var(--g-dark);
   padding: 76px 16px 20px;
@@ -120,7 +120,7 @@ html { scroll-behavior: smooth; }
 }
 .book-welcome strong { color: #fff; }
 
-/* ── MAIN — lịch là trung tâm ── */
+/* ── MAIN - lịch là trung tâm ── */
 .book-main {
   max-width: 1100px; margin: 0 auto;
   padding: 16px 20px 88px;
@@ -354,7 +354,7 @@ footer {
 </button>
 
 <section class="book-hero">
-  <p class="eyebrow" data-i18n="hero_eyebrow">Bước 2 — Chọn giờ hẹn</p>
+  <p class="eyebrow" data-i18n="hero_eyebrow">Bước 2 - Chọn giờ hẹn</p>
   <h1 data-i18n-html="hero_h1">Đặt lịch <em>tư vấn 60 phút</em></h1>
   <p class="hero-sub" data-i18n="hero_p">Chọn giờ phù hợp bên dưới ↓</p>
   <p class="book-welcome" id="welcomeLine" hidden></p>
@@ -364,7 +364,7 @@ footer {
   <div class="book-calendly-wrap" id="book-calendly">
     <div class="book-calendly-head">
       <h2 data-i18n="cal_h">Chọn thời gian</h2>
-      <p data-i18n="cal_p">Thông tin đã điền sẵn — chọn giờ rồi bấm xác nhận</p>
+      <p data-i18n="cal_p">Thông tin đã điền sẵn - chọn giờ rồi bấm xác nhận</p>
     </div>
     <div id="calendly-embed"></div>
     <div id="calendly-placeholder" hidden>
@@ -385,7 +385,7 @@ footer {
         </li>
         <li>
           <span class="step-num">2</span>
-          <span data-i18n="step2">Thông tin đã điền sẵn — chỉ chọn giờ và xác nhận</span>
+          <span data-i18n="step2">Thông tin đã điền sẵn - chỉ chọn giờ và xác nhận</span>
         </li>
         <li>
           <span class="step-num">3</span>
@@ -432,18 +432,18 @@ footer {
    Webhook invitee.created → Google Apps Script (ghi lich_hen)
 */
 const CALENDLY_EVENT_URL = 'https://calendly.com/parisphuong6886/30min?hide_event_type_details=1';
-/* Cùng URL với index.html — Google Apps Script hoặc Cloudflare Worker */
+/* Cùng URL với index.html - Google Apps Script hoặc Cloudflare Worker */
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynX59A5rGJSpkCoZFGJGWtqPkPW45mnLdTUlTleL01ujPBXqoPp_y9FqxGR8ed8jgW/exec';
 
 const I18N_EN = {
-  hero_eyebrow: 'Step 2 — Pick a time',
+  hero_eyebrow: 'Step 2 - Pick a time',
   hero_h1: 'Book your <em>60-minute session</em>',
   hero_p: 'Pick a time below ↓',
   welcome: 'Hello, <strong>{name}</strong>! Pick a time below.',
   badge: '✦ Free · 60 min · Online or phone',
   steps_h: 'How booking works',
   step1: 'Pick a date and time on the calendar',
-  step2: 'Your details are pre-filled — just pick a time and confirm',
+  step2: 'Your details are pre-filled - just pick a time and confirm',
   step3: 'Meet Paris Phuong 1-on-1 for a Smart Saving illustration',
   prep_h: 'Come prepared',
   prep1: 'Financial goals (retirement, college savings, family protection…)',
@@ -451,7 +451,7 @@ const I18N_EN = {
   prep3: 'Questions about 401(k), IUL, or current insurance',
   prep_note: 'Info from the form will be reviewed before your session.',
   cal_h: 'Select a time',
-  cal_p: 'Your details are pre-filled — pick a time and confirm',
+  cal_p: 'Your details are pre-filled - pick a time and confirm',
   ph_h: 'Calendar being set up',
   ph_p: 'The Calendly calendar is being set up. Paris Phuong will contact you to confirm your appointment.',
   success_title: 'Booking confirmed!',
@@ -474,8 +474,8 @@ function applyLang(lang) {
   const dict = lang === 'en' ? I18N_EN : VI;
   document.documentElement.lang = lang === 'en' ? 'en' : 'vi';
   document.title = lang === 'en'
-    ? 'Book a consultation — Paris Phuong'
-    : 'Đặt lịch tư vấn — Paris Phương';
+    ? 'Book a consultation - Paris Phuong'
+    : 'Đặt lịch tư vấn - Paris Phương';
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const k = el.getAttribute('data-i18n');
     if (dict[k]) el.textContent = dict[k];
@@ -590,7 +590,7 @@ function scrollToCalendly(smooth) {
 
 function bootCalendlyScroll() {
   if (document.body.classList.contains('is-booked')) return;
-  // Nhảy ngay — không chờ user lướt
+  // Nhảy ngay - không chờ user lướt
   scrollToCalendly(false);
   // Sau khi widget render, căn lại vị trí (tránh lệch chiều cao)
   requestAnimationFrame(() => scrollToCalendly(false));
